@@ -27,14 +27,14 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-900 text-white relative overflow-hidden">
+    <div className="min-h-screen flex items-center justify-center bg-[#102A43] text-white relative overflow-hidden">
       {/* Background glowing orbs */}
-      <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-blue-600 rounded-full mix-blend-screen filter blur-[100px] opacity-20 -translate-x-1/2 -translate-y-1/2"></div>
-      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-purple-600 rounded-full mix-blend-screen filter blur-[100px] opacity-20 translate-x-1/2 translate-y-1/2"></div>
+      <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-[#16865D] rounded-full mix-blend-screen filter blur-[120px] opacity-20 -translate-x-1/2 -translate-y-1/2"></div>
+      <div className="absolute bottom-0 right-0 w-[460px] h-[460px] bg-[#D4A64A] rounded-full mix-blend-screen filter blur-[120px] opacity-15 translate-x-1/2 translate-y-1/2"></div>
 
-      <form onSubmit={handleLogin} className="bg-slate-800/80 backdrop-blur-xl p-10 rounded-3xl shadow-2xl w-full max-w-md relative z-10 border border-slate-700/50">
+      <form onSubmit={handleLogin} className="bg-[#163452]/85 backdrop-blur-xl p-10 rounded-3xl shadow-2xl w-full max-w-md relative z-10 border border-[#D4A64A]/35">
         <div className="text-center mb-8">
-          <div className="w-16 h-16 bg-gradient-to-tr from-blue-500 to-purple-500 rounded-2xl mx-auto flex items-center justify-center mb-4 shadow-lg shadow-blue-500/30">
+          <div className="w-16 h-16 bg-[#16865D] ring-2 ring-[#D4A64A]/60 rounded-2xl mx-auto flex items-center justify-center mb-4 shadow-lg">
             <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
             </svg>
@@ -46,12 +46,12 @@ export default function Login() {
         <div className="space-y-5">
           <div>
             <label className="block text-sm font-medium text-slate-300 mb-1">Email Address</label>
-            <input type="email" placeholder="admin@example.com" className="w-full bg-slate-900/50 border border-slate-700 text-white placeholder-slate-500 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all" value={email} onChange={e => setEmail(e.target.value)} required />
+            <input type="email" placeholder="admin@example.com" className="w-full bg-[#102A43]/50 border border-slate-700 text-white placeholder-slate-500 rounded-xl px-4 py-3 focus:ring-2 focus:ring-[#16865D] focus:border-[#16865D] outline-none transition-all" value={email} onChange={e => setEmail(e.target.value)} required />
           </div>
           <div>
             <label className="block text-sm font-medium text-slate-300 mb-1">Password</label>
             <div className="relative">
-              <input type={showPassword ? "text" : "password"} placeholder="••••••••" className="w-full bg-slate-900/50 border border-slate-700 text-white placeholder-slate-500 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all pr-12" value={password} onChange={e => setPassword(e.target.value)} required />
+              <input type={showPassword ? "text" : "password"} placeholder="••••••••" className="w-full bg-[#102A43]/50 border border-slate-700 text-white placeholder-slate-500 rounded-xl px-4 py-3 focus:ring-2 focus:ring-[#16865D] focus:border-[#16865D] outline-none transition-all pr-12" value={password} onChange={e => setPassword(e.target.value)} required />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
@@ -72,7 +72,7 @@ export default function Login() {
           </div>
         </div>
 
-        <button type="submit" className="mt-8 w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-blue-900/50 transition-all transform hover:-translate-y-0.5">
+        <button type="submit" className="mt-8 w-full bg-[#16865D] hover:bg-[#116D4B] text-white font-semibold py-3.5 rounded-xl shadow-lg transition-all transform hover:-translate-y-0.5">
           Authenticate
         </button>
         

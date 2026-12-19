@@ -56,14 +56,14 @@ export default function AlertsView({ data, canManageSettings, onReload }) {
       <div className="flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
         <div className="flex flex-wrap items-center gap-2">
           <BellRing className="w-5 h-5 text-amber-600" />
-          <span className="text-sm font-bold text-slate-900">Active Business Alerts ({data.totalTriggered || 0})</span>
+          <span className="text-sm font-bold text-[#102A43]">Active Business Alerts ({data.totalTriggered || 0})</span>
           <div className="flex gap-1 ml-2">
             {['ALL', 'CRITICAL', 'HIGH', 'MEDIUM', 'INFO'].map((sev) => (
               <button
                 key={sev}
                 onClick={() => setSeverityFilter(sev)}
                 className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition ${
-                  severityFilter === sev ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  severityFilter === sev ? 'bg-[#102A43] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                 }`}
               >
                 {sev}
@@ -75,7 +75,7 @@ export default function AlertsView({ data, canManageSettings, onReload }) {
           <button
             onClick={handleDispatch}
             disabled={dispatching}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-blue-900 hover:bg-blue-800 text-white text-xs font-semibold rounded-lg disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#102A43] hover:bg-[#0B1F33] text-white text-xs font-semibold rounded-lg disabled:opacity-50"
           >
             <Send className="w-3.5 h-3.5" /> {dispatching ? 'Sending...' : 'Push High/Critical to Notifications'}
           </button>
@@ -83,7 +83,7 @@ export default function AlertsView({ data, canManageSettings, onReload }) {
       </div>
 
       {message && (
-        <div className="bg-blue-50 border border-blue-200 text-blue-900 text-xs px-4 py-2.5 rounded-lg">{message}</div>
+        <div className="bg-[#E6F4EE] border border-[#D9E2DC] text-[#102A43] text-xs px-4 py-2.5 rounded-lg">{message}</div>
       )}
 
       {data.migrationRequired && (
@@ -93,10 +93,10 @@ export default function AlertsView({ data, canManageSettings, onReload }) {
       )}
 
       {filteredAlerts.length === 0 ? (
-        <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-8 text-center">
-          <CheckCircle2 className="w-8 h-8 text-emerald-600 mx-auto mb-2" />
-          <p className="text-sm font-bold text-emerald-900">All monitored indicators look healthy.</p>
-          <p className="text-xs text-emerald-700 mt-1">No business alerts match the current filter.</p>
+        <div className="bg-[#E6F4EE] border border-[#16865D]/35 rounded-xl p-8 text-center">
+          <CheckCircle2 className="w-8 h-8 text-[#16865D] mx-auto mb-2" />
+          <p className="text-sm font-bold text-[#102A43]">All monitored indicators look healthy.</p>
+          <p className="text-xs text-[#16865D] mt-1">No business alerts match the current filter.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -109,11 +109,11 @@ export default function AlertsView({ data, canManageSettings, onReload }) {
                   </span>
                   <span className="text-[10px] font-semibold text-slate-500 uppercase">{alert.category}</span>
                 </div>
-                <h4 className="text-sm font-bold text-slate-900">{alert.title}</h4>
+                <h4 className="text-sm font-bold text-[#102A43]">{alert.title}</h4>
                 <p className="text-xs text-slate-600 mt-1">{alert.detail}</p>
               </div>
               {alert.link && (
-                <Link to={alert.link} className="mt-3 text-xs font-semibold text-blue-700 hover:underline">
+                <Link to={alert.link} className="mt-3 text-xs font-semibold text-[#16865D] hover:underline">
                   Investigate in BI →
                 </Link>
               )}
@@ -123,11 +123,11 @@ export default function AlertsView({ data, canManageSettings, onReload }) {
       )}
 
       <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm overflow-auto">
-        <h3 className="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2">
+        <h3 className="text-sm font-bold text-[#102A43] mb-3 flex items-center gap-2">
           <SlidersHorizontal className="w-4 h-4 text-slate-600" /> Alert Rules Configuration
         </h3>
         <table className="w-full text-xs min-w-[600px]">
-          <thead className="bg-slate-50 text-slate-500 uppercase text-[10px]">
+          <thead className="bg-[#F2F6F3] text-slate-500 uppercase text-[10px]">
             <tr>
               <th className="py-2 px-3 text-left">Rule</th>
               <th className="py-2 px-3 text-left">Category</th>
@@ -139,7 +139,7 @@ export default function AlertsView({ data, canManageSettings, onReload }) {
           <tbody className="divide-y divide-slate-100">
             {(data.rules || []).map((rule) => (
               <tr key={rule.key}>
-                <td className="py-2 px-3 font-medium text-slate-800">{rule.name}</td>
+                <td className="py-2 px-3 font-medium text-[#263238]">{rule.name}</td>
                 <td className="py-2 px-3 text-slate-500">{rule.category}</td>
                 <td className="py-2 px-3">
                   <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${severityBadgeClass(rule.severity)}`}>{rule.severity}</span>
@@ -151,13 +151,13 @@ export default function AlertsView({ data, canManageSettings, onReload }) {
                       onClick={() => handleToggleRule(rule)}
                       disabled={savingKey === rule.key}
                       className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold transition ${
-                        rule.enabled ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'
+                        rule.enabled ? 'bg-[#E6F4EE] text-[#102A43]' : 'bg-slate-200 text-slate-600'
                       }`}
                     >
                       {rule.enabled ? 'ENABLED' : 'DISABLED'}
                     </button>
                   ) : (
-                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${rule.enabled ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}`}>
+                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${rule.enabled ? 'bg-[#E6F4EE] text-[#16865D]' : 'bg-slate-100 text-slate-500'}`}>
                       {rule.enabled ? 'ENABLED' : 'DISABLED'}
                     </span>
                   )}

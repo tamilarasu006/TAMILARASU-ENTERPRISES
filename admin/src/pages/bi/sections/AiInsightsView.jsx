@@ -5,8 +5,8 @@ import { formatINR } from '../../../components/bi/formatters';
 
 const badgeForType = (cls) => {
   if (cls === 'FORECAST') return 'bg-violet-100 text-violet-800 border-violet-200';
-  if (cls === 'RECOMMENDATION') return 'bg-emerald-100 text-emerald-800 border-emerald-200';
-  return 'bg-blue-100 text-blue-800 border-blue-200';
+  if (cls === 'RECOMMENDATION') return 'bg-[#E6F4EE] text-[#102A43] border-[#16865D]/35';
+  return 'bg-[#E6F4EE] text-[#102A43] border-[#D9E2DC]';
 };
 
 export default function AiInsightsView({ data, filters }) {
@@ -36,23 +36,23 @@ export default function AiInsightsView({ data, filters }) {
   return (
     <div className="space-y-6">
       {/* Header & Security Notice */}
-      <div className="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white rounded-2xl p-6 shadow-lg">
+      <div className="bg-gradient-to-r from-slate-900 via-[#102A43] to-[#16865D]/90 text-white rounded-2xl p-6 shadow-lg">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-blue-200 text-xs font-semibold mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-slate-200 text-xs font-semibold mb-3">
               <Sparkles className="w-3.5 h-3.5" /> AI Business Analyst • {data.meta?.engine}
             </div>
             <h2 className="text-xl font-bold">Executive Intelligence Summary</h2>
-            <p className="mt-2 text-sm text-blue-100 leading-relaxed max-w-4xl">
+            <p className="mt-2 text-sm text-slate-100 leading-relaxed max-w-4xl">
               {data.executiveSummary?.text}
             </p>
-            <div className="mt-3 flex flex-wrap gap-2 text-[11px] text-blue-200/90">
+            <div className="mt-3 flex flex-wrap gap-2 text-[11px] text-slate-200/90">
               <span className="px-2 py-0.5 rounded-full bg-white/10">CLASSIFICATION: {data.executiveSummary?.classification}</span>
               <span className="px-2 py-0.5 rounded-full bg-white/10">Period: {data.meta?.dataPeriod}</span>
               <span className="px-2 py-0.5 rounded-full bg-white/10">Role Scope: {data.meta?.authorizedRole}</span>
             </div>
           </div>
-          <div className="bg-white/10 border border-white/15 rounded-xl p-3 max-w-xs text-[11px] text-blue-100">
+          <div className="bg-white/10 border border-white/15 rounded-xl p-3 max-w-xs text-[11px] text-slate-100">
             <div className="flex items-center gap-1.5 font-semibold text-white mb-1">
               <ShieldCheck className="w-4 h-4 text-emerald-400" /> AI Security Active
             </div>
@@ -70,12 +70,12 @@ export default function AiInsightsView({ data, filters }) {
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
             placeholder="Ask about sales, revenue, top customers, delayed orders, farmers, or priorities..."
-            className="flex-1 bg-white text-slate-900 placeholder-slate-400 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-blue-400"
+            className="flex-1 bg-white text-[#102A43] placeholder-slate-400 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-blue-400"
           />
           <button
             type="submit"
             disabled={asking || !question.trim()}
-            className="px-5 py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm rounded-xl inline-flex items-center gap-2 disabled:opacity-50 transition"
+            className="px-5 py-3 bg-[#16865D] hover:bg-[#16865D] text-white font-bold text-sm rounded-xl inline-flex items-center gap-2 disabled:opacity-50 transition"
           >
             <Send className="w-4 h-4" /> {asking ? 'Analyzing...' : 'Ask'}
           </button>
@@ -88,7 +88,7 @@ export default function AiInsightsView({ data, filters }) {
               type="button"
               onClick={() => askQuestion(sq)}
               disabled={asking}
-              className="text-[11px] px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-blue-100 transition"
+              className="text-[11px] px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-slate-100 transition"
             >
               {sq}
             </button>
@@ -100,7 +100,7 @@ export default function AiInsightsView({ data, filters }) {
       {/* Chat Answers */}
       {chatHistory.length > 0 && (
         <div className="space-y-3">
-          <h3 className="text-sm font-bold text-slate-900">Analyst Responses</h3>
+          <h3 className="text-sm font-bold text-[#102A43]">Analyst Responses</h3>
           {chatHistory.map((item, idx) => (
             <div key={idx} className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
@@ -109,7 +109,7 @@ export default function AiInsightsView({ data, filters }) {
                   {item.classification}
                 </span>
               </div>
-              <p className="text-sm text-slate-800 leading-relaxed">{item.answer}</p>
+              <p className="text-sm text-[#263238] leading-relaxed">{item.answer}</p>
               <p className="mt-2 text-[11px] text-slate-500 flex items-center gap-1">
                 <Info className="w-3 h-3" /> Period: {item.dataPeriod} • Methodology: {item.methodology}
               </p>
@@ -121,14 +121,14 @@ export default function AiInsightsView({ data, filters }) {
       {/* Forecasts */}
       {data.forecasts?.length > 0 && (
         <div>
-          <h3 className="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2">
+          <h3 className="text-sm font-bold text-[#102A43] mb-3 flex items-center gap-2">
             <TrendingUp className="w-4 h-4 text-violet-600" /> Statistical Forecasts (OLS Linear Trend)
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {data.forecasts.map((fc) => (
               <div key={fc.metric} className="bg-white border border-violet-200 rounded-xl p-5 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <h4 className="font-bold text-sm text-slate-900">{fc.metric}</h4>
+                  <h4 className="font-bold text-sm text-[#102A43]">{fc.metric}</h4>
                   <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-violet-100 text-violet-800 border border-violet-200">FORECAST</span>
                 </div>
                 <p className="text-xs text-slate-600 mt-1">Trend: <strong>{fc.trend}</strong> • Fit R²: <strong>{fc.confidenceR2}</strong></p>
@@ -152,17 +152,17 @@ export default function AiInsightsView({ data, filters }) {
       {/* Insights, Risks, Recommendations */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-3">
-          <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-            <Info className="w-4 h-4 text-blue-600" /> Key Facts & Anomalies
+          <h3 className="text-sm font-bold text-[#102A43] flex items-center gap-2">
+            <Info className="w-4 h-4 text-[#16865D]" /> Key Facts & Anomalies
           </h3>
           {[...(data.anomalies || []), ...(data.insights || [])].length === 0 ? (
             <p className="text-xs text-slate-400">No historical anomalies or highlights yet.</p>
           ) : (
             [...(data.anomalies || []), ...(data.insights || [])].map((ins, i) => (
-              <div key={i} className="p-3 rounded-lg bg-blue-50/50 border border-blue-100 text-xs">
+              <div key={i} className="p-3 rounded-lg bg-[#E6F4EE]/50 border border-[#D9E2DC] text-xs">
                 <div className="flex justify-between gap-2">
-                  <p className="font-bold text-slate-900">{ins.title}</p>
-                  <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 shrink-0">FACT</span>
+                  <p className="font-bold text-[#102A43]">{ins.title}</p>
+                  <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-[#E6F4EE] text-[#102A43] shrink-0">FACT</span>
                 </div>
                 <p className="text-slate-600 mt-1">{ins.detail}</p>
                 {ins.methodology && <p className="text-[10px] text-slate-400 mt-1">{ins.methodology}</p>}
@@ -172,11 +172,11 @@ export default function AiInsightsView({ data, filters }) {
         </div>
 
         <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-3">
-          <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+          <h3 className="text-sm font-bold text-[#102A43] flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 text-rose-600" /> Identified Risks
           </h3>
           {(data.risks || []).length === 0 ? (
-            <p className="text-xs text-emerald-700">No high or critical risks triggered right now.</p>
+            <p className="text-xs text-[#16865D]">No high or critical risks triggered right now.</p>
           ) : (
             data.risks.map((r, i) => (
               <div key={i} className="p-3 rounded-lg bg-rose-50/70 border border-rose-200 text-xs">
@@ -191,19 +191,19 @@ export default function AiInsightsView({ data, filters }) {
         </div>
 
         <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-3">
-          <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-            <Lightbulb className="w-4 h-4 text-emerald-600" /> Prioritized Recommendations
+          <h3 className="text-sm font-bold text-[#102A43] flex items-center gap-2">
+            <Lightbulb className="w-4 h-4 text-[#16865D]" /> Prioritized Recommendations
           </h3>
           {[...(data.recommendations || []), ...(data.opportunities || [])].length === 0 ? (
             <p className="text-xs text-slate-400">No action items triggered for this period.</p>
           ) : (
             [...(data.recommendations || []), ...(data.opportunities || [])].map((rec, i) => (
-              <div key={i} className="p-3 rounded-lg bg-emerald-50/70 border border-emerald-200 text-xs">
+              <div key={i} className="p-3 rounded-lg bg-[#E6F4EE]/70 border border-[#16865D]/35 text-xs">
                 <div className="flex justify-between gap-2">
                   <p className="font-bold text-emerald-950">{rec.title}</p>
-                  <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-200 text-emerald-900 shrink-0">{rec.priority || 'ACTION'}</span>
+                  <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-200 text-[#102A43] shrink-0">{rec.priority || 'ACTION'}</span>
                 </div>
-                <p className="text-emerald-900/80 mt-1">{rec.detail}</p>
+                <p className="text-[#102A43]/80 mt-1">{rec.detail}</p>
               </div>
             ))
           )}

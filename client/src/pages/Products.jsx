@@ -4,6 +4,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Package } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
+import Footer from '../components/Footer';
 
 const API_URL = import.meta.env.VITE_API_URL || '';
 
@@ -94,11 +95,11 @@ export default function Products() {
 
   return (
     <PageTransition>
-      <div className="min-h-screen bg-gray-50 flex flex-col">
+      <div className="min-h-screen bg-[#F2F6F3] flex flex-col">
         {/* Page Header */}
-        <section className="bg-blue-900 pt-16 pb-20 px-4 relative overflow-hidden">
+        <section className="bg-[#102A43] pt-16 pb-20 px-4 relative overflow-hidden">
           <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80')] bg-cover bg-center opacity-10"></div>
-          <div className="absolute inset-0 bg-gradient-to-t from-blue-900 to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#102A43] to-transparent"></div>
           <div className="container mx-auto relative z-10 text-center">
             <motion.h1 
               initial={{ opacity: 0, y: -20 }}
@@ -112,7 +113,7 @@ export default function Products() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="text-blue-200 max-w-2xl mx-auto text-lg"
+              className="text-slate-200 max-w-2xl mx-auto text-lg"
             >
               Discover our export-quality agricultural products sourced directly from trusted farmers.
             </motion.p>
@@ -139,8 +140,8 @@ export default function Products() {
                 }}
                 className={`px-6 py-3 rounded-xl font-semibold transition-all duration-300 ${
                   selectedCategory === cat 
-                    ? 'bg-green-500 text-white shadow-md transform scale-105' 
-                    : 'bg-transparent text-gray-600 hover:bg-gray-100 hover:text-gray-900'
+                    ? 'bg-[#16865D] text-white shadow-md transform scale-105' 
+                    : 'bg-transparent text-[#52606D] hover:bg-[#F2F6F3] hover:text-[#102A43]'
                 }`}
               >
                 {cat}
@@ -167,10 +168,10 @@ export default function Products() {
           ) : filteredProducts.length === 0 ? (
             <motion.div 
               initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-              className="text-center py-20 bg-white rounded-3xl shadow-sm border border-gray-100"
+              className="text-center py-20 bg-white rounded-3xl shadow-sm border border-[#D9E2DC]"
             >
               <Package className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-              <h3 className="text-2xl font-bold text-gray-700 mb-2">No products found</h3>
+              <h3 className="text-2xl font-bold text-[#263238] mb-2">No products found</h3>
               <p className="text-gray-500">We couldn't find any products in the '{selectedCategory}' category.</p>
             </motion.div>
           ) : (
@@ -184,9 +185,9 @@ export default function Products() {
                 <motion.div 
                   key={p.id} 
                   variants={fadeUp}
-                  className="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col group overflow-hidden"
+                  className="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 border border-[#D9E2DC] flex flex-col group overflow-hidden"
                 >
-                  <div className="h-56 bg-gray-100 relative overflow-hidden">
+                  <div className="h-56 bg-[#F2F6F3] relative overflow-hidden">
                     {p.imageUrl ? (
                       <img src={p.imageUrl.startsWith('/uploads') ? `${API_URL}${p.imageUrl}` : p.imageUrl} alt={p.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                     ) : (
@@ -194,30 +195,30 @@ export default function Products() {
                         <Package className="w-10 h-10 opacity-50" />
                       </div>
                     )}
-                    <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm text-blue-900 text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+                    <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm text-[#102A43] text-xs font-bold px-3 py-1 rounded-full shadow-sm">
                       {p.category}
                     </div>
                   </div>
                   <div className="p-6 flex-1 flex flex-col relative bg-white transform transition-transform duration-300 group-hover:-translate-y-2">
-                    <h2 className="text-xl font-bold mb-3 text-gray-800">{p.name}</h2>
-                    <div className="text-sm text-gray-600 mb-4 bg-gray-50 p-3 rounded-lg border border-gray-100">
-                      <div className="flex justify-between border-b border-gray-200 pb-2 mb-2">
+                    <h2 className="text-xl font-bold mb-3 text-[#102A43]">{p.name}</h2>
+                    <div className="text-sm text-[#52606D] mb-4 bg-[#F2F6F3] p-3 rounded-lg border border-[#D9E2DC]">
+                      <div className="flex justify-between border-b border-[#D9E2DC] pb-2 mb-2">
                         <span className="font-medium">Origin:</span> 
-                        <span className="text-gray-800">{p.origin}</span>
+                        <span className="text-[#263238]">{p.origin}</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="font-medium">MOQ:</span> 
-                        <span className="text-gray-800 font-semibold">{p.minimumOrderQuantity} {p.unit}</span>
+                        <span className="text-[#263238] font-semibold">{p.minimumOrderQuantity} {p.unit}</span>
                       </div>
                     </div>
-                    <p className="text-gray-600 text-sm line-clamp-3 mb-6 flex-1">{p.description}</p>
+                    <p className="text-[#52606D] text-sm line-clamp-3 mb-6 flex-1">{p.description}</p>
                     
                     <button 
                       onClick={() => navigate(`/checkout?product=${p.id}`)}
-                      className="w-full bg-blue-50 text-blue-900 hover:bg-blue-900 hover:text-white font-bold py-3 rounded-xl transition-colors flex justify-center items-center group/btn"
+                      className="w-full bg-[#16865D] text-white hover:bg-[#116D4B] font-semibold py-3 rounded-xl shadow-sm hover:shadow-md transition-all flex justify-center items-center group/btn"
                     >
                       Request Quote
-                      <ArrowRight className="ml-2 w-4 h-4 opacity-0 -translate-x-2 group-hover/btn:opacity-100 group-hover/btn:translate-x-0 transition-all" />
+                      <ArrowRight className="ml-2 w-4 h-4 opacity-90 group-hover/btn:translate-x-1 transition-transform" />
                     </button>
                   </div>
                 </motion.div>
@@ -225,6 +226,7 @@ export default function Products() {
             </motion.div>
           )}
         </main>
+        <Footer />
       </div>
     </PageTransition>
   );

@@ -151,7 +151,7 @@ export default function BusinessIntelligence() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
                 <p className="text-xs font-semibold uppercase text-slate-500">Contact Enquiries</p>
-                <p className="text-3xl font-bold text-slate-900 mt-1">{data?.kpis?.enquirySubmissions?.value ?? 0}</p>
+                <p className="text-3xl font-bold text-[#102A43] mt-1">{data?.kpis?.enquirySubmissions?.value ?? 0}</p>
               </div>
               <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
                 <p className="text-xs font-semibold uppercase text-slate-500">Unread Enquiries</p>
@@ -159,7 +159,7 @@ export default function BusinessIntelligence() {
               </div>
               <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
                 <p className="text-xs font-semibold uppercase text-slate-500">New Customer Signups</p>
-                <p className="text-3xl font-bold text-emerald-700 mt-1">{data?.kpis?.newRegistrations?.value ?? 0}</p>
+                <p className="text-3xl font-bold text-[#16865D] mt-1">{data?.kpis?.newRegistrations?.value ?? 0}</p>
               </div>
             </div>
           </div>
@@ -179,24 +179,24 @@ export default function BusinessIntelligence() {
   };
 
   return (
-    <div className="-m-8 min-h-[calc(100vh-64px)] bg-slate-50 flex relative">
+    <div className="-m-8 min-h-[calc(100vh-64px)] bg-[#F2F6F3] flex relative">
       {/* Mobile Sidebar Backdrop */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 bg-slate-900/50 z-30 lg:hidden"
+          className="fixed inset-0 bg-[#102A43]/50 z-30 lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
 
       {/* Left Sidebar Navigation */}
       <aside
-        className={`fixed lg:sticky top-0 lg:top-0 left-0 z-40 h-screen lg:h-auto lg:min-h-[calc(100vh-64px)] w-64 bg-slate-900 text-slate-200 flex flex-col shrink-0 transition-transform print:hidden ${
+        className={`fixed lg:sticky top-0 lg:top-0 left-0 z-40 h-screen lg:h-auto lg:min-h-[calc(100vh-64px)] w-64 bg-[#102A43] text-slate-200 flex flex-col shrink-0 transition-transform print:hidden ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
         <div className="p-4 border-b border-slate-800 flex items-center justify-between">
           <div>
-            <p className="text-[10px] uppercase tracking-widest text-blue-400 font-bold">Tamilarasu Enterprises</p>
+            <p className="text-[10px] uppercase tracking-widest text-[#D4A64A] font-bold">Tamilarasu Enterprises</p>
             <h1 className="text-sm font-extrabold text-white">Master BI Platform</h1>
           </div>
           <button onClick={() => setSidebarOpen(false)} className="lg:hidden p-1 text-slate-400 hover:text-white">
@@ -215,8 +215,8 @@ export default function BusinessIntelligence() {
                 onClick={() => goSection(item.key)}
                 className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium transition ${
                   isActive
-                    ? 'bg-blue-600 text-white shadow-sm'
-                    : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                    ? 'bg-[#16865D] text-white shadow-sm'
+                    : 'text-slate-300 hover:bg-[#163452] hover:text-white'
                 }`}
               >
                 <Icon className="w-4 h-4 shrink-0" />
@@ -240,12 +240,12 @@ export default function BusinessIntelligence() {
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-2 rounded-lg bg-white border border-slate-200 text-slate-700 print:hidden"
+              className="lg:hidden p-2 rounded-lg bg-white border border-slate-200 text-[#263238] print:hidden"
             >
               <Menu className="w-5 h-5" />
             </button>
             <div>
-              <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">{activeConfig.label}</h2>
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#102A43] tracking-tight">{activeConfig.label}</h2>
               <p className="text-xs text-slate-500">Live enterprise analytics powered by TAMILARASU ENTERPRISES operational data</p>
             </div>
           </div>

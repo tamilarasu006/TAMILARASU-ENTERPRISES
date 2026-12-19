@@ -94,12 +94,12 @@ export default function ReportsCenter({ filters }) {
               onClick={() => { setSelectedType(item.key); setSortBy(''); setSearch(''); }}
               className={`text-left p-2.5 rounded-lg border text-xs transition ${
                 selectedType === item.key
-                  ? 'bg-blue-900 text-white border-blue-900 shadow-sm'
-                  : 'bg-slate-50 hover:bg-blue-50 text-slate-800 border-slate-200'
+                  ? 'bg-[#102A43] text-white border-[#102A43] shadow-sm'
+                  : 'bg-[#F2F6F3] hover:bg-[#E6F4EE] text-[#263238] border-slate-200'
               }`}
             >
               <div className="font-bold truncate">{item.title}</div>
-              <div className={`text-[10px] mt-0.5 ${selectedType === item.key ? 'text-blue-200' : 'text-slate-500'}`}>{item.category}</div>
+              <div className={`text-[10px] mt-0.5 ${selectedType === item.key ? 'text-slate-200' : 'text-slate-500'}`}>{item.category}</div>
             </button>
           ))}
         </div>
@@ -113,7 +113,7 @@ export default function ReportsCenter({ filters }) {
           <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <h2 className="text-lg font-bold text-slate-900">{report.title}</h2>
+                <h2 className="text-lg font-bold text-[#102A43]">{report.title}</h2>
                 <p className="text-xs text-slate-500 mt-0.5">{report.description} • Period: <strong>{report.period}</strong></p>
               </div>
               <div className="flex flex-wrap items-center gap-2 print:hidden">
@@ -127,20 +127,20 @@ export default function ReportsCenter({ filters }) {
                 <button
                   onClick={() => handleExport('xlsx')}
                   disabled={!!exporting}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#16865D] hover:bg-[#116D4B] text-white text-xs font-semibold rounded-lg disabled:opacity-50"
                 >
                   <FileSpreadsheet className="w-3.5 h-3.5" /> {exporting === 'xlsx' ? 'Exporting...' : 'Excel (.xlsx)'}
                 </button>
                 <button
                   onClick={() => handleExport('csv')}
                   disabled={!!exporting}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#16865D] hover:bg-[#16865D] text-white text-xs font-semibold rounded-lg disabled:opacity-50"
                 >
                   <FileText className="w-3.5 h-3.5" /> {exporting === 'csv' ? 'Exporting...' : 'CSV'}
                 </button>
                 <button
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-slate-300 text-slate-700 text-xs font-semibold rounded-lg hover:bg-slate-50"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-slate-300 text-[#263238] text-xs font-semibold rounded-lg hover:bg-[#F2F6F3]"
                 >
                   <Printer className="w-3.5 h-3.5" /> Print
                 </button>
@@ -150,9 +150,9 @@ export default function ReportsCenter({ filters }) {
             {/* Summary Totals */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">
               {Object.entries(report.summary || {}).map(([k, v]) => (
-                <div key={k} className="bg-slate-50 rounded-lg border border-slate-200/70 p-3">
+                <div key={k} className="bg-[#F2F6F3] rounded-lg border border-slate-200/70 p-3">
                   <p className="text-[10px] font-semibold uppercase text-slate-500">{formatLabel(k)}</p>
-                  <p className="text-sm font-bold text-slate-900 mt-0.5 break-words">
+                  <p className="text-sm font-bold text-[#102A43] mt-0.5 break-words">
                     {typeof v === 'number' && /sale|revenue|paid|due|invoiced|value|tax|amount|spend|cost/i.test(k) ? formatINR(v) : String(v)}
                   </p>
                 </div>
@@ -169,7 +169,7 @@ export default function ReportsCenter({ filters }) {
                   <XAxis dataKey="name" tick={{ fontSize: 10, fill: '#475569' }} axisLine={false} tickLine={false} />
                   <YAxis tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} />
                   <Tooltip />
-                  <Bar dataKey="value" fill="#1d4ed8" radius={[5, 5, 0, 0]} />
+                  <Bar dataKey="value" fill="#102A43" radius={[5, 5, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </ChartCard>
@@ -186,17 +186,17 @@ export default function ReportsCenter({ filters }) {
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search report rows..."
-                    className="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-[#16865D]"
                   />
                 </div>
-                <button type="submit" className="px-3 py-1.5 bg-slate-900 text-white text-xs font-semibold rounded-lg">Search</button>
+                <button type="submit" className="px-3 py-1.5 bg-[#102A43] text-white text-xs font-semibold rounded-lg">Search</button>
               </form>
               <span className="text-xs text-slate-500">Showing {report.rows.length} of {report.total} record(s)</span>
             </div>
 
             <div className="overflow-x-auto">
               <table className="w-full text-xs min-w-[680px]">
-                <thead className="bg-slate-50 text-slate-600 uppercase text-[10px]">
+                <thead className="bg-[#F2F6F3] text-slate-600 uppercase text-[10px]">
                   <tr>
                     {report.columns.map((col) => (
                       <th
@@ -218,9 +218,9 @@ export default function ReportsCenter({ filters }) {
                     <tr><td colSpan={report.columns.length} className="py-8 text-center text-slate-400">No records found for this filter criteria.</td></tr>
                   ) : (
                     report.rows.map((row, idx) => (
-                      <tr key={idx} className="hover:bg-slate-50">
+                      <tr key={idx} className="hover:bg-[#F2F6F3]">
                         {report.columns.map((col) => (
-                          <td key={col.key} className="py-2 px-3 whitespace-nowrap text-slate-700">
+                          <td key={col.key} className="py-2 px-3 whitespace-nowrap text-[#263238]">
                             {col.type === 'currency' ? formatINR(row[col.key]) : String(row[col.key] ?? '—')}
                           </td>
                         ))}

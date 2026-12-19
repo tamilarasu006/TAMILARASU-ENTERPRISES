@@ -72,17 +72,17 @@ export default function Login() {
 
   return (
     <PageTransition>
-      <div className="min-h-[calc(100vh-88px)] flex items-center justify-center bg-gray-50 py-12 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-blue-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 translate-x-1/2 -translate-y-1/2"></div>
+      <div className="min-h-[calc(100vh-88px)] flex items-center justify-center bg-[#F2F6F3] py-12 relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[#16865D]/40 rounded-full mix-blend-multiply filter blur-3xl opacity-20 translate-x-1/2 -translate-y-1/2"></div>
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-green-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 -translate-x-1/2 translate-y-1/2"></div>
 
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-white p-10 rounded-3xl shadow-2xl w-full max-w-md relative z-10 border border-gray-100"
+          className="bg-white p-10 rounded-3xl shadow-2xl w-full max-w-md relative z-10 border border-[#D9E2DC]"
         >
           <div className="text-center mb-6">
-            <h2 className="text-3xl font-extrabold text-blue-900 mb-2">Customer Login</h2>
+            <h2 className="text-3xl font-extrabold text-[#102A43] mb-2">Customer Login</h2>
             <p className="text-gray-500">Welcome back to Tamilarasu Enterprises.</p>
           </div>
 
@@ -114,33 +114,33 @@ export default function Login() {
               >
                 <div className="space-y-5">
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-1">Email Address</label>
-                    <input type="email" placeholder="e.g. rahul@example.com" className="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none transition-all" value={identifier} onChange={e => setIdentifier(e.target.value)} required />
+                    <label className="block text-sm font-semibold text-[#263238] mb-1">Email Address</label>
+                    <input type="email" placeholder="e.g. rahul@example.com" className="w-full bg-[#F2F6F3] border border-[#D9E2DC] text-[#102A43] rounded-xl px-4 py-3 focus:ring-2 focus:ring-[#16865D] outline-none transition-all" value={identifier} onChange={e => setIdentifier(e.target.value)} required />
                   </div>
                   <div>
                     <div className="flex justify-between items-center mb-1">
-                      <label className="block text-sm font-semibold text-gray-700">Password</label>
-                      <Link to="/forgot-password" className="text-xs text-blue-600 font-semibold hover:underline">Forgot password?</Link>
+                      <label className="block text-sm font-semibold text-[#263238]">Password</label>
+                      <Link to="/forgot-password" className="text-xs text-[#16865D] font-semibold hover:underline">Forgot password?</Link>
                     </div>
                     <div className="relative">
-                      <input type={showPassword ? "text" : "password"} placeholder="••••••••" className="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none transition-all pr-12" value={password} onChange={e => setPassword(e.target.value)} required />
-                      <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 focus:outline-none">
+                      <input type={showPassword ? "text" : "password"} placeholder="••••••••" className="w-full bg-[#F2F6F3] border border-[#D9E2DC] text-[#102A43] rounded-xl px-4 py-3 focus:ring-2 focus:ring-[#16865D] outline-none transition-all pr-12" value={password} onChange={e => setPassword(e.target.value)} required />
+                      <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-[#263238] focus:outline-none">
                         {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                       </button>
                     </div>
                   </div>
                 </div>
 
-                <button type="submit" disabled={loading} className="mt-8 w-full bg-blue-900 text-white font-bold py-4 rounded-xl shadow-lg hover:bg-blue-800 transition-all flex justify-center items-center disabled:opacity-70">
+                <button type="submit" disabled={loading} className="mt-8 w-full bg-[#102A43] text-white font-bold py-4 rounded-xl shadow-lg hover:bg-[#0B1F33] transition-all flex justify-center items-center disabled:opacity-70">
                   {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Login'}
                 </button>
               </motion.form>
           </AnimatePresence>
 
           <div className="flex items-center my-6">
-            <div className="flex-grow border-t border-gray-200"></div>
+            <div className="flex-grow border-t border-[#D9E2DC]"></div>
             <span className="px-4 text-sm text-gray-400 font-semibold uppercase tracking-wider">OR</span>
-            <div className="flex-grow border-t border-gray-200"></div>
+            <div className="flex-grow border-t border-[#D9E2DC]"></div>
           </div>
 
           <div className="google-login-container mb-6">
@@ -155,17 +155,17 @@ export default function Login() {
           </div>
           
           <div className="mt-6 text-center text-sm text-gray-500">
-            Don't have an account? <Link to="/register" className="text-blue-600 font-semibold hover:underline">Register here</Link>
+            Don't have an account? <Link to="/register" className="text-[#16865D] font-semibold hover:underline">Register here</Link>
           </div>
 
-          <div className="mt-4 pt-4 border-t border-gray-100 flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-8">
-            <Link to="/farmer/login" className="text-gray-400 hover:text-green-600 text-sm font-medium transition-colors flex items-center justify-center">
+          <div className="mt-4 pt-4 border-t border-[#D9E2DC] flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-8">
+            <Link to="/farmer/login" className="text-gray-400 hover:text-[#16865D] text-sm font-medium transition-colors flex items-center justify-center">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
               Farmer Login
             </Link>
-            <a href="/admin/login" className="text-gray-400 hover:text-blue-600 text-sm font-medium transition-colors flex items-center justify-center">
+            <a href="/admin/login" className="text-gray-400 hover:text-[#16865D] text-sm font-medium transition-colors flex items-center justify-center">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>

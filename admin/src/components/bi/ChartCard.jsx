@@ -6,7 +6,7 @@ export default function ChartCard({ title, subtitle, action, children, empty = f
     <div className="bg-white rounded-xl border border-slate-200/80 shadow-sm p-5 flex flex-col">
       <div className="flex flex-wrap items-start justify-between gap-2 mb-4">
         <div>
-          <h3 className="text-sm font-bold text-slate-900">{title}</h3>
+          <h3 className="text-sm font-bold text-[#102A43]">{title}</h3>
           {subtitle && <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>}
         </div>
         {action}

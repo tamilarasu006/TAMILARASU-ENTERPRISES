@@ -5,28 +5,28 @@ const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://l
 
 const Field = ({ label, name, value, onChange, type = 'text', placeholder = '' }) => (
   <div>
-    <label className="block text-sm font-medium text-gray-700 mb-1">{label}</label>
+    <label className="block text-sm font-medium text-[#263238] mb-1">{label}</label>
     <input
       type={type}
       name={name}
       value={value || ''}
       onChange={onChange}
       placeholder={placeholder}
-      className="w-full rounded-md border border-gray-300 p-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+      className="w-full rounded-md border border-[#CBD5CE] p-2 text-sm focus:ring-2 focus:ring-[#16865D] focus:border-[#16865D] outline-none"
     />
   </div>
 );
 
 const TextareaField = ({ label, name, value, onChange, rows = 3, placeholder = '' }) => (
   <div>
-    <label className="block text-sm font-medium text-gray-700 mb-1">{label}</label>
+    <label className="block text-sm font-medium text-[#263238] mb-1">{label}</label>
     <textarea
       name={name}
       rows={rows}
       value={value || ''}
       onChange={onChange}
       placeholder={placeholder}
-      className="w-full rounded-md border border-gray-300 p-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+      className="w-full rounded-md border border-[#CBD5CE] p-2 text-sm focus:ring-2 focus:ring-[#16865D] focus:border-[#16865D] outline-none"
     />
   </div>
 );
@@ -144,12 +144,12 @@ export default function InvoiceSettings() {
   return (
     <div className="max-w-5xl mx-auto space-y-6">
       <div className="flex justify-between items-center">
-        <h1 className="text-3xl font-bold text-gray-800">Invoice Settings</h1>
+        <h1 className="text-3xl font-bold text-[#263238]">Invoice Settings</h1>
         <p className="text-sm text-gray-400">Only Super Admin can save changes</p>
       </div>
 
       {message && (
-        <div className={`p-4 rounded-lg text-sm font-medium ${message.startsWith('✅') ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-700'}`}>
+        <div className={`p-4 rounded-lg text-sm font-medium ${message.startsWith('✅') ? 'bg-[#E6F4EE] text-[#102A43]' : 'bg-red-100 text-red-700'}`}>
           {message}
         </div>
       )}
@@ -157,16 +157,16 @@ export default function InvoiceSettings() {
       <form onSubmit={handleSubmit} className="space-y-6">
 
         {/* Company Details */}
-        <div className="bg-white p-6 rounded-xl shadow border border-gray-100">
-          <h2 className="text-lg font-bold text-gray-800 mb-4 pb-2 border-b">🏢 Company Details</h2>
+        <div className="bg-white p-6 rounded-xl shadow border border-[#D9E2DC]">
+          <h2 className="text-lg font-bold text-[#263238] mb-4 pb-2 border-b">🏢 Company Details</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Field label="Company Name" name="companyName" value={settings.companyName} onChange={handleChange} />
             <Field label="Business Type" name="businessType" value={settings.businessType} onChange={handleChange} placeholder="Import • Export • Trading" />
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Company Logo</label>
+              <label className="block text-sm font-medium text-[#263238] mb-1">Company Logo</label>
               <div className="flex items-center space-x-3">
                 {settings.logoUrl && (
-                  <img src={settings.logoUrl} alt="Logo" className="h-10 w-10 object-contain rounded border border-gray-200" />
+                  <img src={settings.logoUrl} alt="Logo" className="h-10 w-10 object-contain rounded border border-[#D9E2DC]" />
                 )}
                 <div className="flex-1 relative">
                   <input 
@@ -178,10 +178,10 @@ export default function InvoiceSettings() {
                       file:mr-4 file:py-2 file:px-4
                       file:rounded-md file:border-0
                       file:text-sm file:font-semibold
-                      file:bg-blue-50 file:text-blue-700
-                      hover:file:bg-blue-100 cursor-pointer disabled:opacity-50"
+                      file:bg-[#E6F4EE] file:text-[#16865D]
+                      hover:file:bg-[#E6F4EE] cursor-pointer disabled:opacity-50"
                   />
-                  {uploadingLogo && <span className="absolute right-3 top-2.5 text-xs text-blue-600 font-semibold animate-pulse">Uploading...</span>}
+                  {uploadingLogo && <span className="absolute right-3 top-2.5 text-xs text-[#16865D] font-semibold animate-pulse">Uploading...</span>}
                 </div>
               </div>
             </div>
@@ -197,8 +197,8 @@ export default function InvoiceSettings() {
         </div>
 
         {/* Bank Details */}
-        <div className="bg-white p-6 rounded-xl shadow border border-gray-100">
-          <h2 className="text-lg font-bold text-gray-800 mb-4 pb-2 border-b">🏦 Bank Details for Remittance</h2>
+        <div className="bg-white p-6 rounded-xl shadow border border-[#D9E2DC]">
+          <h2 className="text-lg font-bold text-[#263238] mb-4 pb-2 border-b">🏦 Bank Details for Remittance</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Field label="Bank Name" name="bankName" value={settings.bankName} onChange={handleChange} />
             <Field label="Branch" name="branch" value={settings.branch} onChange={handleChange} />
@@ -210,13 +210,13 @@ export default function InvoiceSettings() {
         </div>
 
         {/* Invoice Defaults */}
-        <div className="bg-white p-6 rounded-xl shadow border border-gray-100">
-          <h2 className="text-lg font-bold text-gray-800 mb-4 pb-2 border-b">📋 Invoice Defaults</h2>
+        <div className="bg-white p-6 rounded-xl shadow border border-[#D9E2DC]">
+          <h2 className="text-lg font-bold text-[#263238] mb-4 pb-2 border-b">📋 Invoice Defaults</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Default Currency</label>
+              <label className="block text-sm font-medium text-[#263238] mb-1">Default Currency</label>
               <select name="defaultCurrency" value={settings.defaultCurrency || 'INR'} onChange={handleChange}
-                className="w-full rounded-md border border-gray-300 p-2 text-sm focus:ring-2 focus:ring-blue-500">
+                className="w-full rounded-md border border-[#CBD5CE] p-2 text-sm focus:ring-2 focus:ring-[#16865D]">
                 <option value="INR">INR — Indian Rupee</option>
                 <option value="USD">USD — US Dollar</option>
                 <option value="EUR">EUR — Euro</option>
@@ -226,9 +226,9 @@ export default function InvoiceSettings() {
             </div>
             <Field label="Default Payment Terms" name="defaultPaymentTerms" value={settings.defaultPaymentTerms} onChange={handleChange} placeholder="e.g. T/T 30 days" />
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Default Incoterms</label>
+              <label className="block text-sm font-medium text-[#263238] mb-1">Default Incoterms</label>
               <select name="defaultIncoterms" value={settings.defaultIncoterms || ''} onChange={handleChange}
-                className="w-full rounded-md border border-gray-300 p-2 text-sm focus:ring-2 focus:ring-blue-500">
+                className="w-full rounded-md border border-[#CBD5CE] p-2 text-sm focus:ring-2 focus:ring-[#16865D]">
                 <option value="">— Select —</option>
                 {['EXW', 'FCA', 'FAS', 'FOB', 'CFR', 'CIF', 'CPT', 'CIP', 'DAP', 'DPU', 'DDP'].map(t => (
                   <option key={t} value={t}>{t}</option>
@@ -239,8 +239,8 @@ export default function InvoiceSettings() {
         </div>
 
         {/* Declarations & Signatory */}
-        <div className="bg-white p-6 rounded-xl shadow border border-gray-100">
-          <h2 className="text-lg font-bold text-gray-800 mb-4 pb-2 border-b">✍️ Declarations & Authorisation</h2>
+        <div className="bg-white p-6 rounded-xl shadow border border-[#D9E2DC]">
+          <h2 className="text-lg font-bold text-[#263238] mb-4 pb-2 border-b">✍️ Declarations & Authorisation</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Field label="Authorized Signatory Name" name="authorizedSignatoryName" value={settings.authorizedSignatoryName} onChange={handleChange} />
             <Field label="Authorized Signatory Designation" name="authorizedSignatoryDesignation" value={settings.authorizedSignatoryDesignation} onChange={handleChange} />
@@ -280,7 +280,7 @@ export default function InvoiceSettings() {
           <button
             type="submit"
             disabled={saving}
-            className="bg-blue-700 hover:bg-blue-800 text-white px-8 py-2.5 rounded-lg font-semibold shadow transition-colors disabled:opacity-50"
+            className="bg-[#16865D] hover:bg-[#0B1F33] text-white px-8 py-2.5 rounded-lg font-semibold shadow transition-colors disabled:opacity-50"
           >
             {saving ? 'Saving…' : 'Save Invoice Settings'}
           </button>

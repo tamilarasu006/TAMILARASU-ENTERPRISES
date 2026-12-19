@@ -37,11 +37,11 @@ export default function GlobalFilterBar({ filters, onChange, onReset, onRefresh,
     <div className="bg-white border border-slate-200 rounded-xl shadow-sm p-3 sm:p-4 mb-5 print:hidden">
       <div className="flex flex-wrap items-center gap-2.5">
         <div className="flex items-center gap-1.5 text-slate-600 text-xs font-semibold">
-          <Calendar className="w-4 h-4 text-blue-600" />
+          <Calendar className="w-4 h-4 text-[#16865D]" />
           <select
             value={filters.datePreset}
             onChange={(e) => setField('datePreset', e.target.value)}
-            className="border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white text-slate-800 focus:ring-2 focus:ring-blue-500 outline-none"
+            className="border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white text-[#263238] focus:ring-2 focus:ring-[#16865D] outline-none"
           >
             {DATE_PRESETS.map((p) => (
               <option key={p.value} value={p.value}>{p.label}</option>
@@ -70,7 +70,7 @@ export default function GlobalFilterBar({ filters, onChange, onReset, onRefresh,
         <select
           value={filters.granularity}
           onChange={(e) => setField('granularity', e.target.value)}
-          className="border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white text-slate-700 focus:ring-2 focus:ring-blue-500 outline-none"
+          className="border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white text-[#263238] focus:ring-2 focus:ring-[#16865D] outline-none"
           title="Time series grouping"
         >
           <option value="daily">Daily</option>
@@ -84,7 +84,7 @@ export default function GlobalFilterBar({ filters, onChange, onReset, onRefresh,
           type="button"
           onClick={() => setExpanded((v) => !v)}
           className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold transition ${
-            activeExtraCount > 0 ? 'bg-blue-50 border-blue-300 text-blue-700' : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+            activeExtraCount > 0 ? 'bg-[#E6F4EE] border-[#16865D]/50 text-[#16865D]' : 'bg-[#F2F6F3] border-slate-200 text-[#263238] hover:bg-slate-100'
           }`}
         >
           <Filter className="w-3.5 h-3.5" />
@@ -97,7 +97,7 @@ export default function GlobalFilterBar({ filters, onChange, onReset, onRefresh,
             <button
               type="button"
               onClick={onReset}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-100"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:text-[#102A43] rounded-lg hover:bg-slate-100"
             >
               <RotateCcw className="w-3.5 h-3.5" /> Reset
             </button>
@@ -106,7 +106,7 @@ export default function GlobalFilterBar({ filters, onChange, onReset, onRefresh,
             type="button"
             onClick={onRefresh}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-900 text-white text-xs font-semibold hover:bg-blue-800 disabled:opacity-60 transition"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#102A43] text-white text-xs font-semibold hover:bg-[#0B1F33] disabled:opacity-60 transition"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             Refresh
@@ -114,7 +114,7 @@ export default function GlobalFilterBar({ filters, onChange, onReset, onRefresh,
           <button
             type="button"
             onClick={() => window.print()}
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-50 transition"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 text-[#263238] text-xs font-semibold hover:bg-[#F2F6F3] transition"
           >
             <Printer className="w-3.5 h-3.5" /> Print
           </button>
@@ -146,7 +146,7 @@ function FilterSelect({ label, value, onChange, options }) {
       <select
         value={value || ''}
         onChange={(e) => onChange(e.target.value)}
-        className="mt-1 w-full border border-slate-200 rounded-lg px-2 py-1.5 text-xs bg-slate-50 text-slate-800 focus:ring-2 focus:ring-blue-500 outline-none"
+        className="mt-1 w-full border border-slate-200 rounded-lg px-2 py-1.5 text-xs bg-[#F2F6F3] text-[#263238] focus:ring-2 focus:ring-[#16865D] outline-none"
       >
         <option value="">All</option>
         {options.map((opt) => (

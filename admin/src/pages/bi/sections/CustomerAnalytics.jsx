@@ -44,7 +44,7 @@ export default function CustomerAnalytics({ data }) {
               <XAxis dataKey="period" tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} />
               <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} />
               <Tooltip />
-              <Area type="monotone" dataKey="count" name="New Customers" stroke="#059669" fill="#d1fae5" strokeWidth={2} />
+              <Area type="monotone" dataKey="count" name="New Customers" stroke="#16865D" fill="#E6F4EE" strokeWidth={2} />
             </AreaChart>
           </ResponsiveContainer>
         </ChartCard>
@@ -56,7 +56,7 @@ export default function CustomerAnalytics({ data }) {
               <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} />
               <YAxis type="category" dataKey="location" width={95} tick={{ fontSize: 11, fill: '#334155' }} axisLine={false} tickLine={false} />
               <Tooltip />
-              <Bar dataKey="customers" fill="#1d4ed8" radius={[0, 6, 6, 0]} barSize={18} />
+              <Bar dataKey="customers" fill="#102A43" radius={[0, 6, 6, 0]} barSize={18} />
             </BarChart>
           </ResponsiveContainer>
         </ChartCard>
@@ -64,13 +64,13 @@ export default function CustomerAnalytics({ data }) {
 
       <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-5 overflow-auto">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <h3 className="text-sm font-bold text-slate-900">Top Customers & Segments</h3>
+          <h3 className="text-sm font-bold text-[#102A43]">Top Customers & Segments</h3>
           {meta?.piiProtected && (
             <span className="text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">PII masked for your role</span>
           )}
         </div>
         <table className="w-full text-xs min-w-[700px]">
-          <thead className="bg-slate-50 text-slate-500 uppercase text-[10px]">
+          <thead className="bg-[#F2F6F3] text-slate-500 uppercase text-[10px]">
             <tr>
               <th className="py-2 px-3 text-left">Customer</th>
               <th className="py-2 px-3 text-left">Contact</th>
@@ -83,18 +83,18 @@ export default function CustomerAnalytics({ data }) {
           </thead>
           <tbody className="divide-y divide-slate-100">
             {(topCustomers || []).map((c) => (
-              <tr key={c.id} className="hover:bg-slate-50">
+              <tr key={c.id} className="hover:bg-[#F2F6F3]">
                 <td className="py-2 px-3">
-                  <div className="font-semibold text-slate-800">{c.name}</div>
+                  <div className="font-semibold text-[#263238]">{c.name}</div>
                   <div className="text-[11px] text-slate-400">{c.company}</div>
                 </td>
                 <td className="py-2 px-3 text-slate-500">{c.email}</td>
                 <td className="py-2 px-3 text-slate-600">{c.location}</td>
                 <td className="py-2 px-3">
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 text-blue-700">{c.segment}</span>
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#E6F4EE] text-[#16865D]">{c.segment}</span>
                 </td>
                 <td className="py-2 px-3 text-right">{c.orderCount}</td>
-                <td className="py-2 px-3 text-right font-semibold text-emerald-700">{formatINR(c.totalSpend)}</td>
+                <td className="py-2 px-3 text-right font-semibold text-[#16865D]">{formatINR(c.totalSpend)}</td>
                 <td className="py-2 px-3 text-right">{formatINR(c.avgOrderValue)}</td>
               </tr>
             ))}

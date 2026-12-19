@@ -96,10 +96,10 @@ export default function Checkout() {
   if (!productId || !product) {
     return (
       <PageTransition>
-        <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center p-8">
-          <div className="w-16 h-16 border-4 border-blue-200 border-t-blue-900 rounded-full animate-spin mb-4"></div>
+        <div className="min-h-screen bg-[#F2F6F3] flex flex-col items-center justify-center p-8">
+          <div className="w-16 h-16 border-4 border-[#D9E2DC] border-t-[#102A43] rounded-full animate-spin mb-4"></div>
           <p className="text-gray-500">Loading product details...</p>
-          <Link to="/products" className="mt-8 text-blue-600 hover:underline flex items-center">
+          <Link to="/products" className="mt-8 text-[#16865D] hover:underline flex items-center">
             <ArrowLeft className="w-4 h-4 mr-2" /> Back to Catalog
           </Link>
         </div>
@@ -109,13 +109,13 @@ export default function Checkout() {
 
   return (
     <PageTransition>
-      <div className="min-h-[calc(100vh-88px)] bg-gray-50 py-12 relative overflow-hidden">
+      <div className="min-h-[calc(100vh-88px)] bg-[#F2F6F3] py-12 relative overflow-hidden">
         {/* Background Decorative Elements */}
-        <div className="absolute top-0 left-0 w-full h-96 bg-blue-900 z-0"></div>
-        <div className="absolute top-0 right-0 w-96 h-96 bg-green-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 translate-x-1/2 -translate-y-1/2"></div>
+        <div className="absolute top-0 left-0 w-full h-96 bg-[#102A43] z-0"></div>
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[#16865D] rounded-full mix-blend-multiply filter blur-3xl opacity-20 translate-x-1/2 -translate-y-1/2"></div>
         
         <div className="container mx-auto max-w-5xl px-4 relative z-10">
-          <Link to="/products" className="inline-flex items-center text-blue-100 hover:text-white mb-8 transition-colors">
+          <Link to="/products" className="inline-flex items-center text-slate-100 hover:text-white mb-8 transition-colors">
             <ArrowLeft className="w-4 h-4 mr-2" /> Back to Products
           </Link>
           
@@ -125,11 +125,11 @@ export default function Checkout() {
             className="bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col lg:flex-row"
           >
             {/* Product Summary Side */}
-            <div className="lg:w-2/5 bg-gray-900 text-white p-10 relative overflow-hidden">
+            <div className="lg:w-2/5 bg-[#102A43] text-white p-10 relative overflow-hidden">
               <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80')] bg-cover bg-center opacity-10"></div>
               
               <div className="relative z-10">
-                <h3 className="text-2xl font-bold mb-6 text-blue-200 border-b border-gray-700 pb-4">Inquiry Details</h3>
+                <h3 className="text-2xl font-bold mb-6 text-slate-200 border-b border-gray-700 pb-4">Inquiry Details</h3>
                 
                 <div className="mb-8 h-64 rounded-xl overflow-hidden border-2 border-gray-700 shadow-lg">
                    {product.imageUrl && <img src={product.imageUrl.startsWith('/uploads') ? `${API_URL}${product.imageUrl}` : product.imageUrl} alt={product.name} className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700"/>}
@@ -140,7 +140,7 @@ export default function Checkout() {
                 <div className="space-y-4 mb-8">
                   <div className="flex justify-between border-b border-gray-700 pb-2">
                     <span className="text-gray-400">Category</span>
-                    <span className="font-medium text-blue-200">{product.category}</span>
+                    <span className="font-medium text-slate-200">{product.category}</span>
                   </div>
                   <div className="flex justify-between border-b border-gray-700 pb-2">
                     <span className="text-gray-400">Origin</span>
@@ -152,8 +152,8 @@ export default function Checkout() {
                   </div>
                 </div>
                 
-                <div className="p-5 bg-blue-900/50 border border-blue-500/30 rounded-xl text-sm text-blue-100 flex items-start">
-                  <ShieldCheck className="w-5 h-5 mr-3 text-blue-400 shrink-0 mt-0.5" />
+                <div className="p-5 bg-[#102A43]/50 border border-[#16865D]/30 rounded-xl text-sm text-slate-100 flex items-start">
+                  <ShieldCheck className="w-5 h-5 mr-3 text-[#D4A64A] shrink-0 mt-0.5" />
                   <p>This is a B2B inquiry. No payment is required at this stage. Our team will review your request and send a formal quotation.</p>
                 </div>
               </div>
@@ -161,24 +161,24 @@ export default function Checkout() {
 
             {/* Form Side */}
             <div className="lg:w-3/5 p-10 lg:p-14 bg-white relative">
-              <h2 className="text-3xl font-extrabold text-gray-800 mb-8">Request a Quote</h2>
+              <h2 className="text-3xl font-extrabold text-[#263238] mb-8">Request a Quote</h2>
               
               <form onSubmit={submitInquiry} className="space-y-6">
                 <div className="grid md:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <label className="text-sm font-semibold text-gray-700">Company Name *</label>
+                    <label className="text-sm font-semibold text-[#263238]">Company Name *</label>
                     <input 
                       type="text" required 
-                      className="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all" 
+                      className="w-full bg-[#F2F6F3] border border-[#D9E2DC] text-[#102A43] rounded-xl px-4 py-3 focus:ring-2 focus:ring-[#16865D] focus:border-transparent outline-none transition-all" 
                       value={company} onChange={e=>setCompany(e.target.value)}
                       placeholder="Your Company Ltd"
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-sm font-semibold text-gray-700">Destination Country *</label>
+                    <label className="text-sm font-semibold text-[#263238]">Destination Country *</label>
                     <input 
                       type="text" required 
-                      className="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all" 
+                      className="w-full bg-[#F2F6F3] border border-[#D9E2DC] text-[#102A43] rounded-xl px-4 py-3 focus:ring-2 focus:ring-[#16865D] focus:border-transparent outline-none transition-all" 
                       value={country} onChange={e=>setCountry(e.target.value)}
                       placeholder="e.g. United Arab Emirates"
                     />
@@ -187,18 +187,18 @@ export default function Checkout() {
                 
                 <div className="grid md:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <label className="text-sm font-semibold text-gray-700">Required Quantity ({product.unit}) *</label>
+                    <label className="text-sm font-semibold text-[#263238]">Required Quantity ({product.unit}) *</label>
                     <input 
                       type="number" min={product.minimumOrderQuantity} required 
-                      className="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all" 
+                      className="w-full bg-[#F2F6F3] border border-[#D9E2DC] text-[#102A43] rounded-xl px-4 py-3 focus:ring-2 focus:ring-[#16865D] focus:border-transparent outline-none transition-all" 
                       value={quantity} onChange={e => setQuantity(e.target.value === '' ? '' : Number(e.target.value))}
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-sm font-semibold text-gray-700">Preferred Delivery Date</label>
+                    <label className="text-sm font-semibold text-[#263238]">Preferred Delivery Date</label>
                     <input 
                       type="date" 
-                      className="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all" 
+                      className="w-full bg-[#F2F6F3] border border-[#D9E2DC] text-[#102A43] rounded-xl px-4 py-3 focus:ring-2 focus:ring-[#16865D] focus:border-transparent outline-none transition-all" 
                       value={preferredDeliveryDate} onChange={e=>setPreferredDeliveryDate(e.target.value)}
                     />
                   </div>
@@ -206,10 +206,10 @@ export default function Checkout() {
 
                 <div className="space-y-4">
                   <div className="space-y-2">
-                    <label className="text-sm font-semibold text-gray-700">Shipping Address *</label>
+                    <label className="text-sm font-semibold text-[#263238]">Shipping Address *</label>
                     <textarea 
                       required rows="2"
-                      className="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all resize-none" 
+                      className="w-full bg-[#F2F6F3] border border-[#D9E2DC] text-[#102A43] rounded-xl px-4 py-3 focus:ring-2 focus:ring-[#16865D] focus:border-transparent outline-none transition-all resize-none" 
                       value={shippingAddress} onChange={e=>setShippingAddress(e.target.value)}
                       placeholder="Full delivery address"
                     ></textarea>
@@ -221,17 +221,17 @@ export default function Checkout() {
                       id="sameAddress" 
                       checked={sameAsShipping} 
                       onChange={(e) => setSameAsShipping(e.target.checked)}
-                      className="rounded text-blue-600 focus:ring-blue-500 w-4 h-4"
+                      className="rounded text-[#16865D] focus:ring-[#16865D] w-4 h-4"
                     />
-                    <label htmlFor="sameAddress" className="text-sm text-gray-700 font-medium">Billing address is same as shipping</label>
+                    <label htmlFor="sameAddress" className="text-sm text-[#263238] font-medium">Billing address is same as shipping</label>
                   </div>
 
                   {!sameAsShipping && (
                     <div className="space-y-2">
-                      <label className="text-sm font-semibold text-gray-700">Billing Address *</label>
+                      <label className="text-sm font-semibold text-[#263238]">Billing Address *</label>
                       <textarea 
                         required={!sameAsShipping} rows="2"
-                        className="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all resize-none" 
+                        className="w-full bg-[#F2F6F3] border border-[#D9E2DC] text-[#102A43] rounded-xl px-4 py-3 focus:ring-2 focus:ring-[#16865D] focus:border-transparent outline-none transition-all resize-none" 
                         value={billingAddress} onChange={e=>setBillingAddress(e.target.value)}
                         placeholder="Full billing address"
                       ></textarea>
@@ -240,23 +240,23 @@ export default function Checkout() {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-gray-700">Additional Requirements</label>
+                  <label className="text-sm font-semibold text-[#263238]">Additional Requirements</label>
                   <textarea 
                     rows="4" 
-                    className="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all resize-none" 
+                    className="w-full bg-[#F2F6F3] border border-[#D9E2DC] text-[#102A43] rounded-xl px-4 py-3 focus:ring-2 focus:ring-[#16865D] focus:border-transparent outline-none transition-all resize-none" 
                     value={message} onChange={e=>setMessage(e.target.value)} 
                     placeholder="Specific packaging requirements, certifications needed, etc."
                   ></textarea>
                 </div>
 
-                <div className="pt-6 border-t border-gray-100">
+                <div className="pt-6 border-t border-[#D9E2DC]">
                   <button 
                     type="submit" 
                     disabled={submitState !== 'idle'}
                     className={`w-full relative overflow-hidden group flex items-center justify-center py-4 rounded-xl font-bold text-lg transition-all duration-300 ${
-                      submitState === 'success' ? 'bg-green-500 text-white shadow-lg shadow-green-500/30' : 
+                      submitState === 'success' ? 'bg-[#16865D] text-white shadow-lg shadow-green-500/30' : 
                       submitState === 'error' ? 'bg-red-500 text-white' : 
-                      'bg-blue-900 text-white hover:bg-blue-800 shadow-lg hover:shadow-xl transform hover:-translate-y-1'
+                      'bg-[#102A43] text-white hover:bg-[#0B1F33] shadow-lg hover:shadow-xl transform hover:-translate-y-1'
                     }`}
                   >
                     <AnimatePresence mode="wait">
@@ -286,7 +286,7 @@ export default function Checkout() {
                   {submitState === 'success' && (
                     <motion.p 
                       initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-                      className="text-center mt-4 text-green-600 font-medium"
+                      className="text-center mt-4 text-[#16865D] font-medium"
                     >
                       Your reference number is <strong>{orderRef}</strong>. Redirecting...
                     </motion.p>

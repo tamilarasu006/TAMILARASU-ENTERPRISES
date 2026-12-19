@@ -128,10 +128,10 @@ export default function Orders() {
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
-        <h2 className="text-3xl font-bold text-gray-800">Customer Inquiries / Orders</h2>
+        <h2 className="text-3xl font-bold text-[#263238]">Customer Inquiries / Orders</h2>
         <button 
           onClick={() => { setShowScannerModal(true); setScannedOrder(null); setScanError(''); }}
-          className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-lg shadow-md hover:bg-blue-700 transition"
+          className="flex items-center gap-2 bg-[#16865D] text-white px-4 py-2 rounded-lg shadow-md hover:bg-[#16865D] transition"
         >
           <ScanLine size={18} />
           Scan Customer QR
@@ -142,15 +142,15 @@ export default function Orders() {
         <input 
           type="text" 
           placeholder="Search by Order Number or Customer Name..." 
-          className="w-full md:w-1/3 p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 outline-none transition-all"
+          className="w-full md:w-1/3 p-3 border border-[#CBD5CE] rounded-lg shadow-sm focus:ring-2 focus:ring-[#16865D] outline-none transition-all"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
       </div>
 
-      <div className="bg-white rounded-xl shadow-lg border border-gray-100 overflow-x-auto">
+      <div className="bg-white rounded-xl shadow-lg border border-[#D9E2DC] overflow-x-auto">
         <table className="min-w-full">
-          <thead className="bg-gray-50 border-b border-gray-200">
+          <thead className="bg-[#F2F6F3] border-b border-[#D9E2DC]">
             <tr>
               <th className="px-6 py-4 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Order Ref</th>
               <th className="px-6 py-4 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Company/Country</th>
@@ -166,30 +166,30 @@ export default function Orders() {
             animate="show"
           >
             {orders.map((o, i) => (
-              <motion.tr key={o.id} variants={itemVariants} className="hover:bg-blue-50 transition-colors">
-                <td className="px-6 py-4 font-medium text-gray-900">{o.orderNumber}</td>
+              <motion.tr key={o.id} variants={itemVariants} className="hover:bg-[#E6F4EE] transition-colors">
+                <td className="px-6 py-4 font-medium text-[#102A43]">{o.orderNumber}</td>
                 <td className="px-6 py-4">
-                  <p className="font-bold text-gray-800">{o.company || 'N/A'}</p>
+                  <p className="font-bold text-[#263238]">{o.company || 'N/A'}</p>
                   <p className="text-sm text-gray-500">{o.country || 'N/A'}</p>
                 </td>
                 <td className="px-6 py-4">
                   {o.orderItems.map(item => (
-                     <div key={item.id} className="text-sm text-gray-700 font-medium">{item.product.name} ({item.quantity})</div>
+                     <div key={item.id} className="text-sm text-[#263238] font-medium">{item.product.name} ({item.quantity})</div>
                   ))}
                 </td>
                 <td className="px-6 py-4">
                   <span className={`px-3 py-1 text-xs font-bold rounded-full ${
-                    o.status === 'PENDING' ? 'bg-yellow-100 text-yellow-800' : 
-                    o.status === 'COMPLETED' ? 'bg-green-100 text-green-800' :
-                    'bg-blue-100 text-blue-800'
+                    o.status === 'PENDING' ? 'bg-[#FBF4E4] text-yellow-800' : 
+                    o.status === 'COMPLETED' ? 'bg-[#E6F4EE] text-[#102A43]' :
+                    'bg-[#E6F4EE] text-[#102A43]'
                   }`}>
                     {o.status}
                   </span>
                 </td>
                 <td className="px-6 py-4 flex gap-2">
-                  <button onClick={() => openOrderDetails(o)} className="text-blue-600 hover:text-blue-900 hover:bg-blue-100 px-3 py-1 rounded font-bold transition-colors">Manage</button>
+                  <button onClick={() => openOrderDetails(o)} className="text-[#16865D] hover:text-[#102A43] hover:bg-[#E6F4EE] px-3 py-1 rounded font-bold transition-colors">Manage</button>
                   {o.qrToken && (
-                    <button onClick={() => setShowQRModal(o)} className="text-gray-600 hover:text-gray-900 hover:bg-gray-100 px-3 py-1 rounded font-bold transition-colors flex items-center gap-1">
+                    <button onClick={() => setShowQRModal(o)} className="text-[#52606D] hover:text-[#102A43] hover:bg-[#F2F6F3] px-3 py-1 rounded font-bold transition-colors flex items-center gap-1">
                       <QrCode size={16} /> QR
                     </button>
                   )}
@@ -206,20 +206,20 @@ export default function Orders() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-gray-900/40 backdrop-blur-sm flex items-center justify-center p-4 z-50"
+            className="fixed inset-0 bg-[#102A43]/40 backdrop-blur-sm flex items-center justify-center p-4 z-50"
           >
             <motion.div 
               initial={{ scale: 0.95, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.95, opacity: 0, y: 20 }}
-              className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-screen overflow-y-auto p-8 border border-gray-100 relative"
+              className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-screen overflow-y-auto p-8 border border-[#D9E2DC] relative"
             >
               <div className="flex justify-between items-center border-b pb-4 mb-6">
-                <h3 className="text-2xl font-extrabold text-gray-800">Manage Order: {selectedOrder.orderNumber}</h3>
+                <h3 className="text-2xl font-extrabold text-[#263238]">Manage Order: {selectedOrder.orderNumber}</h3>
                 {selectedOrder.qrToken && (
                   <button 
                     onClick={() => setShowQRModal(selectedOrder)}
-                    className="flex items-center gap-2 bg-gray-800 text-white px-3 py-1.5 rounded-lg text-sm font-bold hover:bg-gray-900 transition shadow"
+                    className="flex items-center gap-2 bg-[#102A43] text-white px-3 py-1.5 rounded-lg text-sm font-bold hover:bg-[#102A43] transition shadow"
                   >
                     <QrCode size={16} /> View QR
                   </button>
@@ -227,31 +227,31 @@ export default function Orders() {
               </div>
               
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-                <div className="bg-gray-50 p-4 rounded-xl border border-gray-100">
+                <div className="bg-[#F2F6F3] p-4 rounded-xl border border-[#D9E2DC]">
                   <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Customer</p>
-                  <p className="font-bold text-gray-800">{selectedOrder.user?.name}</p>
-                  <p className="text-gray-600 text-sm">{selectedOrder.user?.email}</p>
+                  <p className="font-bold text-[#263238]">{selectedOrder.user?.name}</p>
+                  <p className="text-[#52606D] text-sm">{selectedOrder.user?.email}</p>
                 </div>
-                <div className="bg-gray-50 p-4 rounded-xl border border-gray-100">
+                <div className="bg-[#F2F6F3] p-4 rounded-xl border border-[#D9E2DC]">
                   <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Company & Country</p>
-                  <p className="font-bold text-gray-800">{selectedOrder.company || 'N/A'}</p>
-                  <p className="text-gray-600 text-sm">{selectedOrder.country || 'N/A'}</p>
+                  <p className="font-bold text-[#263238]">{selectedOrder.company || 'N/A'}</p>
+                  <p className="text-[#52606D] text-sm">{selectedOrder.country || 'N/A'}</p>
                 </div>
-                <div className="bg-gray-50 p-4 rounded-xl border border-gray-100">
+                <div className="bg-[#F2F6F3] p-4 rounded-xl border border-[#D9E2DC]">
                   <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Target Delivery</p>
-                  <p className="font-bold text-gray-800">{selectedOrder.preferredDeliveryDate || 'Not specified'}</p>
+                  <p className="font-bold text-[#263238]">{selectedOrder.preferredDeliveryDate || 'Not specified'}</p>
                 </div>
-                <div className="col-span-1 md:col-span-3 bg-blue-50 p-4 rounded-xl border border-blue-100">
-                  <p className="text-xs font-bold text-blue-800 uppercase tracking-wider mb-2">Customer Requirements</p>
-                  <p className="text-gray-700 text-sm whitespace-pre-wrap">{selectedOrder.message || 'No additional message provided.'}</p>
+                <div className="col-span-1 md:col-span-3 bg-[#E6F4EE] p-4 rounded-xl border border-[#D9E2DC]">
+                  <p className="text-xs font-bold text-[#102A43] uppercase tracking-wider mb-2">Customer Requirements</p>
+                  <p className="text-[#263238] text-sm whitespace-pre-wrap">{selectedOrder.message || 'No additional message provided.'}</p>
                 </div>
               </div>
 
-              <form onSubmit={handleUpdate} className="space-y-5 border-t border-gray-100 pt-6">
+              <form onSubmit={handleUpdate} className="space-y-5 border-t border-[#D9E2DC] pt-6">
                 <div className="grid grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-sm font-bold text-gray-700 mb-2">Update Status</label>
-                    <select className="w-full border border-gray-300 p-3 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" value={status} onChange={e => setStatus(e.target.value)}>
+                    <label className="block text-sm font-bold text-[#263238] mb-2">Update Status</label>
+                    <select className="w-full border border-[#CBD5CE] p-3 rounded-lg focus:ring-2 focus:ring-[#16865D] outline-none" value={status} onChange={e => setStatus(e.target.value)}>
                       <option value="PENDING">PENDING</option>
                       <option value="QUOTED">QUOTED</option>
                       <option value="CONFIRMED">CONFIRMED</option>
@@ -262,29 +262,29 @@ export default function Orders() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-sm font-bold text-gray-700 mb-2">Quoted Amount (USD)</label>
-                    <input type="number" step="0.01" className="w-full border border-gray-300 p-3 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" value={quotedAmount} onChange={e => setQuotedAmount(e.target.value)} placeholder="e.g. 5000.00" />
+                    <label className="block text-sm font-bold text-[#263238] mb-2">Quoted Amount (USD)</label>
+                    <input type="number" step="0.01" className="w-full border border-[#CBD5CE] p-3 rounded-lg focus:ring-2 focus:ring-[#16865D] outline-none" value={quotedAmount} onChange={e => setQuotedAmount(e.target.value)} placeholder="e.g. 5000.00" />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-bold text-gray-700 mb-2">Internal Notes (Not visible to customer)</label>
-                  <textarea rows="3" className="w-full border border-gray-300 p-3 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none resize-none" value={internalNotes} onChange={e => setInternalNotes(e.target.value)} placeholder="Add private admin notes here..."></textarea>
+                  <label className="block text-sm font-bold text-[#263238] mb-2">Internal Notes (Not visible to customer)</label>
+                  <textarea rows="3" className="w-full border border-[#CBD5CE] p-3 rounded-lg focus:ring-2 focus:ring-[#16865D] outline-none resize-none" value={internalNotes} onChange={e => setInternalNotes(e.target.value)} placeholder="Add private admin notes here..."></textarea>
                 </div>
 
                 <div className="flex justify-between items-center pt-6">
                   <div className="flex space-x-2">
                     {selectedOrder.status === 'CONFIRMED' || selectedOrder.status === 'PROCESSING' || selectedOrder.status === 'SHIPPED' || selectedOrder.status === 'COMPLETED' ? (
                       (!selectedOrder.invoices || selectedOrder.invoices.length === 0) ? (
-                        <button type="button" onClick={() => handleGenerateInvoice(selectedOrder.id)} className="px-4 py-2 bg-green-600 text-white rounded-lg font-bold hover:bg-green-700 shadow-md transition-colors">
+                        <button type="button" onClick={() => handleGenerateInvoice(selectedOrder.id)} className="px-4 py-2 bg-[#16865D] text-white rounded-lg font-bold hover:bg-[#116D4B] shadow-md transition-colors">
                           Generate Invoice
                         </button>
                       ) : (
                         <>
-                          <button type="button" onClick={() => handlePreviewInvoice(selectedOrder.invoices[0].id)} className="px-4 py-2 bg-blue-100 text-blue-700 rounded-lg font-bold hover:bg-blue-200 shadow-md transition-colors">
+                          <button type="button" onClick={() => handlePreviewInvoice(selectedOrder.invoices[0].id)} className="px-4 py-2 bg-[#E6F4EE] text-[#16865D] rounded-lg font-bold hover:bg-[#D2EBDF] shadow-md transition-colors">
                             Preview PDF
                           </button>
-                          <button type="button" onClick={() => handleDownloadInvoice(selectedOrder.invoices[0].id)} className="px-4 py-2 bg-purple-600 text-white rounded-lg font-bold hover:bg-purple-700 shadow-md transition-colors">
+                          <button type="button" onClick={() => handleDownloadInvoice(selectedOrder.invoices[0].id)} className="px-4 py-2 bg-[#102A43] text-white rounded-lg font-bold hover:bg-[#0B1F33] shadow-md transition-colors">
                             Download PDF
                           </button>
                           <button type="button" onClick={() => {
@@ -298,8 +298,8 @@ export default function Orders() {
                     ) : null}
                   </div>
                   <div className="flex justify-end space-x-4">
-                    <button type="button" onClick={() => setSelectedOrder(null)} className="px-6 py-3 border border-gray-300 rounded-lg font-bold text-gray-600 hover:bg-gray-50 transition-colors">Cancel</button>
-                    <button type="submit" className="px-6 py-3 bg-blue-600 text-white rounded-lg font-bold hover:bg-blue-700 shadow-md transition-colors">Save Changes</button>
+                    <button type="button" onClick={() => setSelectedOrder(null)} className="px-6 py-3 border border-[#CBD5CE] rounded-lg font-bold text-[#52606D] hover:bg-[#F2F6F3] transition-colors">Cancel</button>
+                    <button type="submit" className="px-6 py-3 bg-[#16865D] text-white rounded-lg font-bold hover:bg-[#16865D] shadow-md transition-colors">Save Changes</button>
                   </div>
                 </div>
               </form>
@@ -314,7 +314,7 @@ export default function Orders() {
           <div className="bg-white rounded-lg p-6 max-w-sm w-full relative flex flex-col items-center">
             <button 
               onClick={() => setShowQRModal(null)}
-              className="absolute top-2 right-2 text-gray-500 hover:text-gray-800"
+              className="absolute top-2 right-2 text-gray-500 hover:text-[#263238]"
             >
               <X size={24} />
             </button>
@@ -334,7 +334,7 @@ export default function Orders() {
           <div className="bg-white rounded-lg p-6 max-w-md w-full relative flex flex-col">
             <button 
               onClick={() => setShowScannerModal(false)}
-              className="absolute top-2 right-2 text-gray-500 hover:text-gray-800 z-10"
+              className="absolute top-2 right-2 text-gray-500 hover:text-[#263238] z-10"
             >
               <X size={24} />
             </button>
@@ -351,12 +351,12 @@ export default function Orders() {
             ) : (
               <div className="mt-4 border-t pt-4">
                 <div className="flex items-center gap-2 mb-4">
-                  <div className="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center">
-                    <span className="text-green-600 font-bold">✓</span>
+                  <div className="w-8 h-8 rounded-full bg-[#E6F4EE] flex items-center justify-center">
+                    <span className="text-[#16865D] font-bold">✓</span>
                   </div>
-                  <h3 className="text-lg font-bold text-green-700">Order Found</h3>
+                  <h3 className="text-lg font-bold text-[#16865D]">Order Found</h3>
                 </div>
-                <div className="bg-gray-50 p-4 rounded text-sm space-y-2 border mb-4">
+                <div className="bg-[#F2F6F3] p-4 rounded text-sm space-y-2 border mb-4">
                   <p><strong>Order Number:</strong> {scannedOrder.orderNumber}</p>
                   <p><strong>Customer:</strong> {scannedOrder.user?.name}</p>
                   <p><strong>Status:</strong> {scannedOrder.status}</p>
@@ -369,13 +369,13 @@ export default function Orders() {
                       setShowScannerModal(false);
                       openOrderDetails(scannedOrder);
                     }}
-                    className="flex-1 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition font-bold"
+                    className="flex-1 bg-[#16865D] text-white px-4 py-2 rounded hover:bg-[#16865D] transition font-bold"
                   >
                     Manage Order
                   </button>
                   <button 
                     onClick={() => { setScannedOrder(null); setScanError(''); }}
-                    className="flex-1 bg-gray-200 text-gray-800 px-4 py-2 rounded hover:bg-gray-300 transition font-bold"
+                    className="flex-1 bg-gray-200 text-[#263238] px-4 py-2 rounded hover:bg-gray-300 transition font-bold"
                   >
                     Scan Another
                   </button>

@@ -28,7 +28,7 @@ export default function QuotationAnalytics({ data }) {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {/* Funnel Visualization */}
         <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-5">
-          <h3 className="text-sm font-bold text-slate-900">Quotation Conversion Funnel</h3>
+          <h3 className="text-sm font-bold text-[#102A43]">Quotation Conversion Funnel</h3>
           <p className="text-xs text-slate-500 mt-0.5 mb-4">Generated → Sent → Viewed → Negotiation → Accepted → Order</p>
           <div className="space-y-2.5">
             {(funnel || []).map((stage, i) => {
@@ -36,7 +36,7 @@ export default function QuotationAnalytics({ data }) {
               return (
                 <div key={stage.stage}>
                   <div className="flex justify-between text-xs mb-1">
-                    <span className="font-semibold text-slate-700">{stage.stage}</span>
+                    <span className="font-semibold text-[#263238]">{stage.stage}</span>
                     <span className="text-slate-600 font-bold">{stage.count}</span>
                   </div>
                   <div className="w-full h-6 bg-slate-100 rounded-lg overflow-hidden">
@@ -75,15 +75,15 @@ export default function QuotationAnalytics({ data }) {
               <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} />
               <YAxis type="category" dataKey="name" width={120} tick={{ fontSize: 11, fill: '#334155' }} axisLine={false} tickLine={false} />
               <Tooltip />
-              <Bar dataKey="quotes" name="Quotations" fill="#7c3aed" radius={[0, 6, 6, 0]} barSize={18} />
+              <Bar dataKey="quotes" name="Quotations" fill="#1D5B79" radius={[0, 6, 6, 0]} barSize={18} />
             </BarChart>
           </ResponsiveContainer>
         </ChartCard>
 
         <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-5 overflow-auto">
-          <h3 className="text-sm font-bold text-slate-900 mb-3">Customer Quotation Performance</h3>
+          <h3 className="text-sm font-bold text-[#102A43] mb-3">Customer Quotation Performance</h3>
           <table className="w-full text-xs">
-            <thead className="bg-slate-50 text-slate-500 uppercase text-[10px]">
+            <thead className="bg-[#F2F6F3] text-slate-500 uppercase text-[10px]">
               <tr>
                 <th className="py-2 px-3 text-left">Customer</th>
                 <th className="py-2 px-3 text-right">Quotes</th>
@@ -97,10 +97,10 @@ export default function QuotationAnalytics({ data }) {
                 <tr><td colSpan={5} className="py-6 text-center text-slate-400">No quotations found.</td></tr>
               ) : (
                 byCustomer.map((c) => (
-                  <tr key={c.customerId} className="hover:bg-slate-50">
-                    <td className="py-2 px-3 font-medium text-slate-800">{c.name}</td>
+                  <tr key={c.customerId} className="hover:bg-[#F2F6F3]">
+                    <td className="py-2 px-3 font-medium text-[#263238]">{c.name}</td>
                     <td className="py-2 px-3 text-right">{c.total}</td>
-                    <td className="py-2 px-3 text-right text-emerald-700 font-medium">{c.accepted}</td>
+                    <td className="py-2 px-3 text-right text-[#16865D] font-medium">{c.accepted}</td>
                     <td className="py-2 px-3 text-right">{c.conversionRate}%</td>
                     <td className="py-2 px-3 text-right font-semibold">{formatINR(c.value)}</td>
                   </tr>
@@ -113,7 +113,7 @@ export default function QuotationAnalytics({ data }) {
 
       {lostQuotations?.length > 0 && (
         <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-5 overflow-auto">
-          <h3 className="text-sm font-bold text-slate-900 mb-3">Lost Quotations (Rejected / Expired / Cancelled)</h3>
+          <h3 className="text-sm font-bold text-[#102A43] mb-3">Lost Quotations (Rejected / Expired / Cancelled)</h3>
           <table className="w-full text-xs min-w-[540px]">
             <thead className="bg-rose-50 text-rose-800 uppercase text-[10px]">
               <tr>

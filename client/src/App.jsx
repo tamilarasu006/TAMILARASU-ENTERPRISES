@@ -66,7 +66,7 @@ function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
-        <div className="min-h-screen bg-gray-50 flex flex-col font-sans text-gray-800">
+        <div className="min-h-screen bg-[#F2F6F3] flex flex-col font-sans text-[#263238]">
           <Navbar />
           <AnimatedRoutes />
         </div>

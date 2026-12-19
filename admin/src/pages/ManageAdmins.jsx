@@ -105,21 +105,21 @@ export default function ManageAdmins() {
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
-        <h1 className="text-3xl font-bold text-gray-800">Manage Admins</h1>
+        <h1 className="text-3xl font-bold text-[#263238]">Manage Admins</h1>
         <button 
           onClick={() => setShowModal(true)}
-          className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium transition-colors"
+          className="bg-[#16865D] hover:bg-[#16865D] text-white px-4 py-2 rounded-lg font-medium transition-colors"
         >
           Invite Admin
         </button>
       </div>
 
       {error && <div className="bg-red-100 text-red-700 p-3 rounded">{error}</div>}
-      {success && <div className="bg-green-100 text-green-700 p-3 rounded">{success}</div>}
+      {success && <div className="bg-[#E6F4EE] text-[#16865D] p-3 rounded">{success}</div>}
 
       <div className="bg-white rounded-xl shadow overflow-hidden">
         <table className="min-w-full divide-y divide-gray-200">
-          <thead className="bg-gray-50">
+          <thead className="bg-[#F2F6F3]">
             <tr>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
@@ -132,18 +132,18 @@ export default function ManageAdmins() {
           <tbody className="bg-white divide-y divide-gray-200">
             {admins.map((admin) => (
               <tr key={admin.id}>
-                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{admin.name}</td>
+                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-[#102A43]">{admin.name}</td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{admin.email}</td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                  <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${admin.role === 'SUPER_ADMIN' ? 'bg-purple-100 text-purple-800' : 'bg-blue-100 text-blue-800'}`}>
+                  <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${admin.role === 'SUPER_ADMIN' ? 'bg-purple-100 text-purple-800' : 'bg-[#E6F4EE] text-[#102A43]'}`}>
                     {admin.role.replace('_', ' ')}
                   </span>
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                   <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${
-                    admin.status === 'ACTIVE' ? 'bg-green-100 text-green-800' : 
-                    admin.status === 'PENDING' ? 'bg-yellow-100 text-yellow-800' : 
-                    admin.status === 'EXPIRED' ? 'bg-gray-100 text-gray-800' :
+                    admin.status === 'ACTIVE' ? 'bg-[#E6F4EE] text-[#102A43]' : 
+                    admin.status === 'PENDING' ? 'bg-[#FBF4E4] text-yellow-800' : 
+                    admin.status === 'EXPIRED' ? 'bg-[#F2F6F3] text-[#263238]' :
                     'bg-red-100 text-red-800'
                   }`}>
                     {admin.status}
@@ -158,7 +158,7 @@ export default function ManageAdmins() {
                   )}
                   {admin.isInvitation && admin.status === 'PENDING' && (
                     <>
-                      <button onClick={() => handleResend(admin.id)} className="text-blue-600 hover:text-blue-900">Resend</button>
+                      <button onClick={() => handleResend(admin.id)} className="text-[#16865D] hover:text-[#102A43]">Resend</button>
                       <button onClick={() => handleRevoke(admin.id)} className="text-red-600 hover:text-red-900">Revoke</button>
                     </>
                   )}
@@ -181,34 +181,34 @@ export default function ManageAdmins() {
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
           <div className="bg-white rounded-xl max-w-md w-full p-6">
             <h2 className="text-2xl font-bold mb-4">Invite New Admin</h2>
-            <p className="text-gray-600 text-sm mb-6">
+            <p className="text-[#52606D] text-sm mb-6">
               The invited admin will receive an email with a unique link to set their password.
             </p>
             <form onSubmit={handleInvite} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Name</label>
+                <label className="block text-sm font-medium text-[#263238] mb-1">Name</label>
                 <input 
                   type="text" 
                   required 
-                  className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-[#16865D] outline-none"
                   value={inviteName}
                   onChange={e => setInviteName(e.target.value)}
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                <label className="block text-sm font-medium text-[#263238] mb-1">Email Address</label>
                 <input 
                   type="email" 
                   required 
-                  className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-[#16865D] outline-none"
                   value={inviteEmail}
                   onChange={e => setInviteEmail(e.target.value)}
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Role</label>
+                <label className="block text-sm font-medium text-[#263238] mb-1">Role</label>
                 <select 
-                  className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 outline-none bg-white"
+                  className="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-[#16865D] outline-none bg-white"
                   value={inviteRole}
                   onChange={e => setInviteRole(e.target.value)}
                 >
@@ -220,14 +220,14 @@ export default function ManageAdmins() {
                 <button 
                   type="button" 
                   onClick={() => setShowModal(false)}
-                  className="px-4 py-2 text-gray-600 hover:text-gray-800 font-medium"
+                  className="px-4 py-2 text-[#52606D] hover:text-[#263238] font-medium"
                 >
                   Cancel
                 </button>
                 <button 
                   type="submit" 
                   disabled={inviteLoading}
-                  className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium disabled:opacity-50"
+                  className="px-4 py-2 bg-[#16865D] hover:bg-[#16865D] text-white rounded-lg font-medium disabled:opacity-50"
                 >
                   {inviteLoading ? 'Sending...' : 'Send Invite'}
                 </button>

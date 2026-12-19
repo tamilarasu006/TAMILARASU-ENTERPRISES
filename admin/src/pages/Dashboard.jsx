@@ -57,29 +57,29 @@ export default function Dashboard() {
 
   return (
     <motion.div initial="hidden" animate="show" variants={containerVariants}>
-      <motion.h2 variants={itemVariants} className="text-3xl font-bold mb-6 text-gray-800">Admin Dashboard</motion.h2>
+      <motion.h2 variants={itemVariants} className="text-3xl font-bold mb-6 text-[#263238]">Admin Dashboard</motion.h2>
       
       <motion.div variants={containerVariants} className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-        <motion.div variants={itemVariants} className="bg-white p-6 rounded-xl shadow-lg border-l-4 border-blue-500 hover:-translate-y-1 transition-transform">
+        <motion.div variants={itemVariants} className="bg-white p-6 rounded-xl shadow-lg border-l-4 border-[#16865D] hover:-translate-y-1 transition-transform">
           <h3 className="text-gray-500 text-sm font-bold uppercase">Total Inquiries</h3>
-          <p className="text-4xl font-extrabold text-gray-800 mt-2">{totalOrders}</p>
+          <p className="text-4xl font-extrabold text-[#263238] mt-2">{totalOrders}</p>
         </motion.div>
         <motion.div variants={itemVariants} className="bg-white p-6 rounded-xl shadow-lg border-l-4 border-yellow-500 hover:-translate-y-1 transition-transform">
           <h3 className="text-gray-500 text-sm font-bold uppercase">Pending Review</h3>
-          <p className="text-4xl font-extrabold text-gray-800 mt-2">{pendingOrders}</p>
+          <p className="text-4xl font-extrabold text-[#263238] mt-2">{pendingOrders}</p>
         </motion.div>
         <motion.div variants={itemVariants} className="bg-white p-6 rounded-xl shadow-lg border-l-4 border-green-500 hover:-translate-y-1 transition-transform">
           <h3 className="text-gray-500 text-sm font-bold uppercase">Quoted & Processing</h3>
-          <p className="text-4xl font-extrabold text-gray-800 mt-2">{quotedOrders + processingOrders}</p>
+          <p className="text-4xl font-extrabold text-[#263238] mt-2">{quotedOrders + processingOrders}</p>
         </motion.div>
-        <motion.div variants={itemVariants} className="bg-white p-6 rounded-xl shadow-lg border-l-4 border-purple-500 hover:-translate-y-1 transition-transform">
+        <motion.div variants={itemVariants} className="bg-white p-6 rounded-xl shadow-lg border-l-4 border-[#D4A64A] hover:-translate-y-1 transition-transform">
           <h3 className="text-gray-500 text-sm font-bold uppercase">Total Products</h3>
-          <p className="text-4xl font-extrabold text-gray-800 mt-2">{totalProducts}</p>
+          <p className="text-4xl font-extrabold text-[#263238] mt-2">{totalProducts}</p>
         </motion.div>
       </motion.div>
       
-      <motion.div variants={itemVariants} className="bg-white p-8 rounded-xl shadow-lg mb-8 border border-gray-100">
-         <h3 className="text-xl font-bold mb-6 text-gray-800">Inquiry Status Overview</h3>
+      <motion.div variants={itemVariants} className="bg-white p-8 rounded-xl shadow-lg mb-8 border border-[#D9E2DC]">
+         <h3 className="text-xl font-bold mb-6 text-[#263238]">Inquiry Status Overview</h3>
          <div className="h-72">
            <ResponsiveContainer width="100%" height="100%">
              <BarChart data={chartData}>
@@ -87,7 +87,7 @@ export default function Dashboard() {
                <XAxis dataKey="name" axisLine={false} tickLine={false} />
                <YAxis axisLine={false} tickLine={false} />
                <Tooltip cursor={{fill: '#F3F4F6'}} contentStyle={{borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)'}} />
-               <Bar dataKey="count" fill="#3b82f6" radius={[4, 4, 0, 0]} barSize={40} />
+               <Bar dataKey="count" fill="#16865D" radius={[4, 4, 0, 0]} barSize={40} />
              </BarChart>
            </ResponsiveContainer>
          </div>

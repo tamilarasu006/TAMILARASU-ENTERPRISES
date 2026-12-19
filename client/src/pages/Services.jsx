@@ -3,6 +3,7 @@ import axios from 'axios';
 import { motion } from 'framer-motion';
 import { Globe2, ShieldCheck, Package, Ship, Star } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
+import Footer from '../components/Footer';
 
 const API_URL = import.meta.env.VITE_API_URL || '';
 
@@ -46,11 +47,11 @@ export default function Services() {
 
   return (
     <PageTransition>
-      <div className="font-sans text-gray-800 bg-gray-50 flex-1 flex flex-col">
+      <div className="font-sans text-[#263238] bg-[#F2F6F3] flex-1 flex flex-col">
         {/* Hero Section */}
-        <section className="bg-blue-900 text-white py-24 text-center relative overflow-hidden -mt-[88px] pt-[150px]">
+        <section className="bg-[#102A43] text-white py-24 text-center relative overflow-hidden -mt-[88px] pt-[150px]">
           <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80')] bg-cover bg-center opacity-10"></div>
-          <div className="absolute inset-0 bg-gradient-to-t from-blue-900 to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#102A43] to-transparent"></div>
           <div className="container mx-auto px-4 relative z-10">
             <motion.h1 
               initial={{ opacity: 0, y: -20 }}
@@ -64,7 +65,7 @@ export default function Services() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="text-xl font-light text-blue-200 max-w-2xl mx-auto"
+              className="text-xl font-light text-slate-200 max-w-2xl mx-auto"
             >
               Comprehensive solutions for your international agricultural trade needs.
             </motion.p>
@@ -76,8 +77,8 @@ export default function Services() {
             initial="hidden" whileInView="show" viewport={{ once: true }} variants={fadeUp}
             className="text-center mb-16"
           >
-            <h2 className="text-4xl font-extrabold text-blue-900 mb-6">What We Do</h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-blue-400 to-green-400 mx-auto"></div>
+            <h2 className="text-4xl font-extrabold text-[#102A43] mb-6">What We Do</h2>
+            <div className="w-24 h-1 bg-gradient-to-r from-[#16865D] to-[#D4A64A] mx-auto"></div>
           </motion.div>
           
           {isLoading ? (
@@ -111,29 +112,29 @@ export default function Services() {
                   <motion.div 
                     key={service.id} 
                     variants={fadeUp}
-                    className="bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 p-8 border border-gray-100 flex flex-col sm:flex-row items-start sm:space-x-6 group hover:-translate-y-2 relative overflow-hidden"
+                    className="bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 p-8 border border-[#D9E2DC] flex flex-col sm:flex-row items-start sm:space-x-6 group hover:-translate-y-2 relative overflow-hidden"
                   >
-                    <div className="absolute -right-20 -top-20 w-40 h-40 rounded-full blur-3xl opacity-0 group-hover:opacity-10 transition-opacity duration-500 bg-blue-500"></div>
+                    <div className="absolute -right-20 -top-20 w-40 h-40 rounded-full blur-3xl opacity-0 group-hover:opacity-10 transition-opacity duration-500 bg-[#16865D]"></div>
                     
                     {service.imageUrl ? (
                       <div className="w-20 h-20 shrink-0 mb-6 sm:mb-0 rounded-2xl overflow-hidden shadow-inner group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
                          <img src={service.imageUrl.startsWith('/uploads') ? `${API_URL}${service.imageUrl}` : service.imageUrl} alt={service.title} className="w-full h-full object-cover" />
                       </div>
                     ) : (
-                      <div className="p-5 rounded-2xl mb-6 sm:mb-0 shrink-0 bg-blue-50 text-blue-500 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300 shadow-inner">
+                      <div className="p-5 rounded-2xl mb-6 sm:mb-0 shrink-0 bg-[#E6F4EE] text-[#16865D] group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300 shadow-inner">
                         <Icon className="w-10 h-10" />
                       </div>
                     )}
                     
                     <div className="relative z-10">
-                      <h3 className="text-2xl font-bold text-gray-800 mb-2 group-hover:text-blue-900 transition-colors">{service.title}</h3>
-                      <p className="text-blue-500 text-sm font-semibold mb-3">{service.category}</p>
-                      <p className="text-gray-600 leading-relaxed mb-4">{service.description}</p>
+                      <h3 className="text-2xl font-bold text-[#263238] mb-2 group-hover:text-[#102A43] transition-colors">{service.title}</h3>
+                      <p className="text-[#16865D] text-sm font-semibold mb-3">{service.category}</p>
+                      <p className="text-[#52606D] leading-relaxed mb-4">{service.description}</p>
                       
                       {service.highlights && (
                         <div className="flex flex-wrap gap-2">
                           {service.highlights.split(',').map((h, i) => (
-                            <span key={i} className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full">{h.trim()}</span>
+                            <span key={i} className="text-xs bg-[#F2F6F3] text-[#52606D] px-2 py-1 rounded-full">{h.trim()}</span>
                           ))}
                         </div>
                       )}
@@ -149,11 +150,7 @@ export default function Services() {
           )}
         </main>
 
-        <footer className="bg-blue-900 text-white py-8 mt-auto">
-          <div className="container mx-auto px-4 text-center">
-            <p className="text-sm text-gray-400">© 2026 Tamilarasu Enterprises. All rights reserved.</p>
-          </div>
-        </footer>
+        <Footer />
       </div>
     </PageTransition>
   );

@@ -1,12 +1,12 @@
 export const CHART_COLORS = [
-  '#1d4ed8', // corporate blue
-  '#059669', // emerald
-  '#d97706', // amber
-  '#7c3aed', // violet
-  '#0891b2', // cyan
-  '#dc2626', // crimson
-  '#475569', // slate
-  '#ea580c', // orange
+  '#102A43', // Primary Navy Blue
+  '#16865D', // Secondary Emerald Green
+  '#D4A64A', // Premium Gold Accent
+  '#1D5B79', // Deep Steel Blue
+  '#2E7D6F', // Forest Teal
+  '#C0392B', // Alert Crimson
+  '#52606D', // Corporate Slate
+  '#BC8E34', // Antique Gold
 ];
 
 export const formatINR = (val) => {
@@ -48,8 +48,8 @@ export const severityBadgeClass = (severity) => {
     case 'HIGH':
       return 'bg-orange-100 text-orange-800 border-orange-200';
     case 'MEDIUM':
-      return 'bg-amber-100 text-amber-800 border-amber-200';
+      return 'bg-[#FBF4E4] text-[#8A6619] border-[#D4A64A]/50';
     default:
-      return 'bg-blue-100 text-blue-800 border-blue-200';
+      return 'bg-[#E6F4EE] text-[#102A43] border-[#D9E2DC]';
   }
 };

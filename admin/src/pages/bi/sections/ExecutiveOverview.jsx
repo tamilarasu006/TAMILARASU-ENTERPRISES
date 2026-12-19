@@ -18,12 +18,12 @@ export default function ExecutiveOverview({ data }) {
   return (
     <div className="space-y-6">
       {/* Methodology Banner */}
-      <div className="bg-blue-50/70 border border-blue-100 rounded-xl px-4 py-3 text-xs text-blue-900 flex flex-wrap items-center justify-between gap-2">
+      <div className="bg-[#E6F4EE]/70 border border-[#D9E2DC] rounded-xl px-4 py-3 text-xs text-[#102A43] flex flex-wrap items-center justify-between gap-2">
         <div>
           <span className="font-bold">Executive Period:</span> {meta?.period}
-          {meta?.previousPeriod && <span className="text-blue-700 ml-2">• Compared vs {meta.previousPeriod}</span>}
+          {meta?.previousPeriod && <span className="text-[#16865D] ml-2">• Compared vs {meta.previousPeriod}</span>}
         </div>
-        <div className="text-blue-700">
+        <div className="text-[#16865D]">
           Revenue reflects actual <strong>Payment</strong> records. Expenses & Net Profit are hidden until cost/expense ledgers exist.
         </div>
       </div>
@@ -59,15 +59,15 @@ export default function ExecutiveOverview({ data }) {
               <AreaChart data={charts.revenueTrend}>
                 <defs>
                   <linearGradient id="biSalesGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#1d4ed8" stopOpacity={0.28} />
-                    <stop offset="95%" stopColor="#1d4ed8" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#102A43" stopOpacity={0.28} />
+                    <stop offset="95%" stopColor="#102A43" stopOpacity={0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
                 <XAxis dataKey="period" tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} />
                 <YAxis tickFormatter={formatCompactINR} tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} />
                 <Tooltip formatter={(v) => [formatINR(v), 'Sales']} contentStyle={{ borderRadius: 10, border: '1px solid #e2e8f0', fontSize: 12 }} />
-                <Area type="monotone" dataKey="sales" stroke="#1d4ed8" strokeWidth={2.5} fill="url(#biSalesGrad)" />
+                <Area type="monotone" dataKey="sales" stroke="#102A43" strokeWidth={2.5} fill="url(#biSalesGrad)" />
               </AreaChart>
             </ResponsiveContainer>
           </ChartCard>
@@ -111,7 +111,7 @@ export default function ExecutiveOverview({ data }) {
               <XAxis type="number" tickFormatter={formatCompactINR} tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} />
               <YAxis type="category" dataKey="name" width={120} tick={{ fontSize: 11, fill: '#334155' }} axisLine={false} tickLine={false} />
               <Tooltip formatter={(v) => [formatINR(v), 'Revenue']} contentStyle={{ borderRadius: 10, border: '1px solid #e2e8f0', fontSize: 12 }} />
-              <Bar dataKey="revenue" fill="#059669" radius={[0, 6, 6, 0]} barSize={20} />
+              <Bar dataKey="revenue" fill="#16865D" radius={[0, 6, 6, 0]} barSize={20} />
             </BarChart>
           </ResponsiveContainer>
         </ChartCard>
@@ -127,7 +127,7 @@ export default function ExecutiveOverview({ data }) {
               <XAxis dataKey="label" tick={{ fontSize: 10, fill: '#64748b' }} axisLine={false} tickLine={false} />
               <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} />
               <Tooltip contentStyle={{ borderRadius: 10, border: '1px solid #e2e8f0', fontSize: 12 }} />
-              <Bar dataKey="count" fill="#7c3aed" radius={[6, 6, 0, 0]} barSize={32} />
+              <Bar dataKey="count" fill="#1D5B79" radius={[6, 6, 0, 0]} barSize={32} />
             </BarChart>
           </ResponsiveContainer>
         </ChartCard>

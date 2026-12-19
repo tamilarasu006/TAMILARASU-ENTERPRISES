@@ -4,13 +4,13 @@ import { formatMetricValue } from './formatters';
 
 export default function KpiCard({ title, metric, icon: Icon, accent = 'blue' }) {
   const accentStyles = {
-    blue: 'border-t-blue-600 bg-blue-50 text-blue-700',
-    emerald: 'border-t-emerald-600 bg-emerald-50 text-emerald-700',
+    blue: 'border-t-[#102A43] bg-[#E6F4EE] text-[#16865D]',
+    emerald: 'border-t-[#16865D] bg-[#E6F4EE] text-[#16865D]',
     amber: 'border-t-amber-500 bg-amber-50 text-amber-700',
     violet: 'border-t-violet-600 bg-violet-50 text-violet-700',
     rose: 'border-t-rose-600 bg-rose-50 text-rose-700',
     cyan: 'border-t-cyan-600 bg-cyan-50 text-cyan-700',
-    slate: 'border-t-slate-600 bg-slate-100 text-slate-700',
+    slate: 'border-t-slate-600 bg-slate-100 text-[#263238]',
   };
   const chosen = accentStyles[accent] || accentStyles.blue;
   const [borderCls, iconBg, iconColor] = chosen.split(' ');
@@ -33,7 +33,7 @@ export default function KpiCard({ title, metric, icon: Icon, accent = 'blue' }) 
       </div>
 
       <div className="mt-2">
-        <div className={`text-2xl font-bold tracking-tight ${isUnavailable ? 'text-slate-400' : 'text-slate-900'}`}>
+        <div className={`text-2xl font-bold tracking-tight ${isUnavailable ? 'text-slate-400' : 'text-[#102A43]'}`}>
           {isRestricted ? (
             <span className="inline-flex items-center gap-1.5 text-base font-semibold text-slate-500">
               <Lock className="w-4 h-4" /> Restricted
@@ -48,7 +48,7 @@ export default function KpiCard({ title, metric, icon: Icon, accent = 'blue' }) 
             <span
               className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full font-semibold ${
                 trend === 'up'
-                  ? 'bg-emerald-50 text-emerald-700'
+                  ? 'bg-[#E6F4EE] text-[#16865D]'
                   : trend === 'down'
                   ? 'bg-rose-50 text-rose-700'
                   : 'bg-slate-100 text-slate-600'

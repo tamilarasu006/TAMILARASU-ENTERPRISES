@@ -100,12 +100,12 @@ export default function PhoneOtpVerification({ onSuccess, buttonText = "Login wi
         {step === 1 && (
           <motion.form key="step1" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }} onSubmit={handleSendOtp}>
             <div className="mb-4">
-              <label className="block text-sm font-semibold text-gray-700 mb-1">Mobile Number</label>
+              <label className="block text-sm font-semibold text-[#263238] mb-1">Mobile Number</label>
               <div className="flex">
                 <select
                   value={phone.countryCode}
                   onChange={e => setPhone({ ...phone, countryCode: e.target.value })}
-                  className="px-3 py-3 rounded-l-xl border border-r-0 border-gray-200 bg-gray-50 text-gray-700 focus:ring-2 focus:ring-blue-500 outline-none transition-all w-28 overflow-hidden text-ellipsis"
+                  className="px-3 py-3 rounded-l-xl border border-r-0 border-[#D9E2DC] bg-[#F2F6F3] text-[#263238] focus:ring-2 focus:ring-[#16865D] outline-none transition-all w-28 overflow-hidden text-ellipsis"
                 >
                   {countryCodes.map((country, idx) => (
                     <option key={idx} value={country.code}>
@@ -116,7 +116,7 @@ export default function PhoneOtpVerification({ onSuccess, buttonText = "Login wi
                 <input 
                   type="tel" 
                   placeholder="9876543210" 
-                  className="w-full bg-gray-50 border border-gray-200 text-gray-900 rounded-r-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none transition-all" 
+                  className="w-full bg-[#F2F6F3] border border-[#D9E2DC] text-[#102A43] rounded-r-xl px-4 py-3 focus:ring-2 focus:ring-[#16865D] outline-none transition-all" 
                   value={phone.number} 
                   onChange={e => setPhone({ ...phone, number: e.target.value.replace(/\D/g, '') })} 
                   required 
@@ -127,7 +127,7 @@ export default function PhoneOtpVerification({ onSuccess, buttonText = "Login wi
             <button 
               type="submit" 
               disabled={loading || !phone.number} 
-              className="w-full bg-blue-900 text-white font-bold py-3.5 rounded-xl shadow-lg hover:bg-blue-800 transition-all flex justify-center items-center disabled:opacity-70"
+              className="w-full bg-[#102A43] text-white font-bold py-3.5 rounded-xl shadow-lg hover:bg-[#0B1F33] transition-all flex justify-center items-center disabled:opacity-70"
             >
               {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : buttonText}
             </button>
@@ -136,7 +136,7 @@ export default function PhoneOtpVerification({ onSuccess, buttonText = "Login wi
               <button 
                 type="button" 
                 onClick={onCancel} 
-                className="mt-3 w-full bg-gray-100 text-gray-700 font-bold py-3.5 rounded-xl hover:bg-gray-200 transition-all flex justify-center items-center"
+                className="mt-3 w-full bg-[#F2F6F3] text-[#263238] font-bold py-3.5 rounded-xl hover:bg-gray-200 transition-all flex justify-center items-center"
               >
                 Cancel
               </button>
@@ -147,8 +147,8 @@ export default function PhoneOtpVerification({ onSuccess, buttonText = "Login wi
         {step === 2 && (
           <motion.form key="step2" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }} onSubmit={handleVerifyOtp}>
             <div className="text-center mb-4">
-              <p className="text-gray-600 text-sm">Enter the 6-digit OTP sent to</p>
-              <p className="font-bold text-gray-800">{phone.countryCode} {phone.number}</p>
+              <p className="text-[#52606D] text-sm">Enter the 6-digit OTP sent to</p>
+              <p className="font-bold text-[#263238]">{phone.countryCode} {phone.number}</p>
             </div>
 
             <div className="mb-6">
@@ -156,7 +156,7 @@ export default function PhoneOtpVerification({ onSuccess, buttonText = "Login wi
                 type="text" 
                 maxLength="6"
                 placeholder="000000" 
-                className="w-full text-center text-2xl tracking-[0.5em] bg-gray-50 border border-gray-200 text-gray-900 rounded-xl px-4 py-4 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all" 
+                className="w-full text-center text-2xl tracking-[0.5em] bg-[#F2F6F3] border border-[#D9E2DC] text-[#102A43] rounded-xl px-4 py-4 focus:ring-2 focus:ring-[#16865D] focus:border-transparent outline-none transition-all" 
                 value={otp} 
                 onChange={e => setOtp(e.target.value.replace(/\D/g, ''))} 
                 required 
@@ -166,7 +166,7 @@ export default function PhoneOtpVerification({ onSuccess, buttonText = "Login wi
             <button 
               type="submit" 
               disabled={loading || otp.length !== 6}
-              className="w-full bg-blue-900 text-white font-bold py-3.5 rounded-xl shadow-lg hover:bg-blue-800 transition-all flex items-center justify-center disabled:opacity-70"
+              className="w-full bg-[#102A43] text-white font-bold py-3.5 rounded-xl shadow-lg hover:bg-[#0B1F33] transition-all flex items-center justify-center disabled:opacity-70"
             >
               {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Verify OTP'}
             </button>
@@ -175,7 +175,7 @@ export default function PhoneOtpVerification({ onSuccess, buttonText = "Login wi
               {countdown > 0 ? (
                 <span className="text-gray-500">Resend available in {formatTime(countdown)}</span>
               ) : (
-                <button type="button" onClick={() => handleSendOtp()} className="text-blue-600 font-semibold hover:underline">Resend OTP</button>
+                <button type="button" onClick={() => handleSendOtp()} className="text-[#16865D] font-semibold hover:underline">Resend OTP</button>
               )}
             </div>
             

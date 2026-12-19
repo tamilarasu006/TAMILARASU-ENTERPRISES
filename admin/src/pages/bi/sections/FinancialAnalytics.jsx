@@ -53,8 +53,8 @@ export default function FinancialAnalytics({ data }) {
               <YAxis tickFormatter={formatCompactINR} tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} />
               <Tooltip formatter={(v) => formatINR(v)} contentStyle={{ borderRadius: 10, fontSize: 12 }} />
               <Legend wrapperStyle={{ fontSize: 11 }} />
-              <Bar dataKey="invoiced" name="Invoiced" fill="#1d4ed8" radius={[4, 4, 0, 0]} />
-              <Bar dataKey="collected" name="Payments Collected" fill="#059669" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="invoiced" name="Invoiced" fill="#102A43" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="collected" name="Payments Collected" fill="#16865D" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </ChartCard>
@@ -96,22 +96,22 @@ export default function FinancialAnalytics({ data }) {
               <XAxis dataKey="status" tick={{ fontSize: 10, fill: '#64748b' }} axisLine={false} tickLine={false} />
               <YAxis tickFormatter={formatCompactINR} tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} />
               <Tooltip formatter={(v) => formatINR(v)} />
-              <Bar dataKey="amount" fill="#7c3aed" radius={[6, 6, 0, 0]} />
+              <Bar dataKey="amount" fill="#1D5B79" radius={[6, 6, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </ChartCard>
 
         <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between">
           <div>
-            <h3 className="text-sm font-bold text-slate-900">Currency & Profitability Status</h3>
+            <h3 className="text-sm font-bold text-[#102A43]">Currency & Profitability Status</h3>
             <p className="text-xs text-slate-500 mt-1">Recorded multi-currency invoices</p>
             <div className="mt-3 space-y-2">
               {(currencyBreakdown || []).length === 0 ? (
                 <p className="text-xs text-slate-400">No invoices found.</p>
               ) : (
                 currencyBreakdown.map((c) => (
-                  <div key={c.currency} className="flex justify-between text-xs bg-slate-50 px-3 py-2 rounded-lg">
-                    <span className="font-semibold text-slate-800">{c.currency} ({c.count})</span>
+                  <div key={c.currency} className="flex justify-between text-xs bg-[#F2F6F3] px-3 py-2 rounded-lg">
+                    <span className="font-semibold text-[#263238]">{c.currency} ({c.count})</span>
                     <span className="text-slate-600">{Number(c.invoiced).toLocaleString()}</span>
                   </div>
                 ))
@@ -119,7 +119,7 @@ export default function FinancialAnalytics({ data }) {
             </div>
           </div>
           <div className="mt-4 pt-3 border-t border-slate-100 text-xs">
-            <p className="font-semibold text-slate-800">Recorded Procurement Cost: {formatINR(profitability?.procurementCostRecorded)}</p>
+            <p className="font-semibold text-[#263238]">Recorded Procurement Cost: {formatINR(profitability?.procurementCostRecorded)}</p>
             <p className="text-slate-500 mt-1">{profitability?.reason}</p>
           </div>
         </div>
@@ -127,9 +127,9 @@ export default function FinancialAnalytics({ data }) {
 
       {customerPaymentBehavior?.length > 0 && (
         <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-5 overflow-auto">
-          <h3 className="text-sm font-bold text-slate-900 mb-3">Customer Payment Behavior</h3>
+          <h3 className="text-sm font-bold text-[#102A43] mb-3">Customer Payment Behavior</h3>
           <table className="w-full text-xs min-w-[600px]">
-            <thead className="bg-slate-50 text-slate-500 uppercase text-[10px]">
+            <thead className="bg-[#F2F6F3] text-slate-500 uppercase text-[10px]">
               <tr>
                 <th className="py-2 px-3 text-left">Customer</th>
                 <th className="py-2 px-3 text-right">Invoices</th>
@@ -141,11 +141,11 @@ export default function FinancialAnalytics({ data }) {
             </thead>
             <tbody className="divide-y divide-slate-100">
               {customerPaymentBehavior.map((c) => (
-                <tr key={c.customerId} className="hover:bg-slate-50">
-                  <td className="py-2 px-3 font-medium text-slate-800">{c.name}</td>
+                <tr key={c.customerId} className="hover:bg-[#F2F6F3]">
+                  <td className="py-2 px-3 font-medium text-[#263238]">{c.name}</td>
                   <td className="py-2 px-3 text-right">{c.invoiceCount}</td>
                   <td className="py-2 px-3 text-right">{formatINR(c.invoiced)}</td>
-                  <td className="py-2 px-3 text-right text-emerald-700 font-medium">{formatINR(c.paid)}</td>
+                  <td className="py-2 px-3 text-right text-[#16865D] font-medium">{formatINR(c.paid)}</td>
                   <td className="py-2 px-3 text-right text-rose-700 font-semibold">{formatINR(c.outstanding)}</td>
                   <td className="py-2 px-3 text-right">{c.onTimeScore}%</td>
                 </tr>

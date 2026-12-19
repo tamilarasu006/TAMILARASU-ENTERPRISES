@@ -149,8 +149,8 @@ export default function Services() {
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-3xl font-bold text-gray-800">Services Management</h2>
-        <button onClick={openAddModal} className="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded-lg shadow-md transition-colors flex items-center">
+        <h2 className="text-3xl font-bold text-[#263238]">Services Management</h2>
+        <button onClick={openAddModal} className="bg-[#102A43] hover:bg-[#0B1F33] text-white font-bold py-2 px-4 rounded-lg shadow-md transition-colors flex items-center">
           <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" /></svg>
           Add Service
         </button>
@@ -160,15 +160,15 @@ export default function Services() {
         <input 
           type="text" 
           placeholder="Search services..." 
-          className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-purple-500 outline-none"
+          className="w-full p-3 border border-[#CBD5CE] rounded-lg shadow-sm focus:ring-2 focus:ring-purple-500 outline-none"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
       </div>
 
-      <div className="bg-white rounded-xl shadow-lg border border-gray-100 overflow-x-auto">
+      <div className="bg-white rounded-xl shadow-lg border border-[#D9E2DC] overflow-x-auto">
         <table className="min-w-full">
-          <thead className="bg-gray-50 border-b border-gray-200">
+          <thead className="bg-[#F2F6F3] border-b border-[#D9E2DC]">
             <tr>
               <th className="px-6 py-4 text-left text-xs font-bold text-gray-500 uppercase">Image/Icon</th>
               <th className="px-6 py-4 text-left text-xs font-bold text-gray-500 uppercase">Service Name</th>
@@ -184,13 +184,13 @@ export default function Services() {
                 <td className="px-6 py-4">
                   {s.imageUrl ? <img src={s.imageUrl.startsWith('/uploads') ? `${API_URL}${s.imageUrl}` : s.imageUrl} alt={s.title} className="h-10 w-10 object-cover rounded shadow-sm" /> : <div className="h-10 w-10 bg-gray-200 rounded flex items-center justify-center text-gray-500">None</div>}
                 </td>
-                <td className="px-6 py-4 font-bold text-gray-800">{s.title}</td>
-                <td className="px-6 py-4 text-gray-600">{s.category}</td>
-                <td className="px-6 py-4 text-gray-600">
+                <td className="px-6 py-4 font-bold text-[#263238]">{s.title}</td>
+                <td className="px-6 py-4 text-[#52606D]">{s.category}</td>
+                <td className="px-6 py-4 text-[#52606D]">
                   {s.pricingQuotationRequired ? <span className="text-orange-600 font-bold">Yes</span> : 'No'}
                 </td>
                 <td className="px-6 py-4">
-                  <button onClick={() => toggleStatus(s.id, s.isActive)} className={`px-3 py-1 text-xs font-bold rounded-full cursor-pointer hover:opacity-80 transition-opacity ${s.isActive ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>
+                  <button onClick={() => toggleStatus(s.id, s.isActive)} className={`px-3 py-1 text-xs font-bold rounded-full cursor-pointer hover:opacity-80 transition-opacity ${s.isActive ? 'bg-[#E6F4EE] text-[#102A43]' : 'bg-red-100 text-red-800'}`}>
                     {s.isActive ? 'Active' : 'Inactive'}
                   </button>
                 </td>
@@ -213,59 +213,59 @@ export default function Services() {
 
       <AnimatePresence>
         {showModal && (
-          <div className="fixed inset-0 bg-gray-900/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+          <div className="fixed inset-0 bg-[#102A43]/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
             <motion.div 
               initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }}
               className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-8"
             >
-              <h3 className="text-2xl font-bold mb-6 text-gray-800 border-b pb-4">{editingId ? 'Edit Service' : 'Add New Service'}</h3>
+              <h3 className="text-2xl font-bold mb-6 text-[#263238] border-b pb-4">{editingId ? 'Edit Service' : 'Add New Service'}</h3>
               
               <form onSubmit={handleSave} className="space-y-5">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Service Name (Title)</label>
-                  <input type="text" name="title" required className="w-full border border-gray-300 p-2.5 rounded-lg focus:ring-2 focus:ring-purple-500 outline-none" value={formData.title} onChange={handleInputChange} />
+                  <label className="block text-sm font-medium text-[#263238] mb-1">Service Name (Title)</label>
+                  <input type="text" name="title" required className="w-full border border-[#CBD5CE] p-2.5 rounded-lg focus:ring-2 focus:ring-purple-500 outline-none" value={formData.title} onChange={handleInputChange} />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Category</label>
-                  <input type="text" name="category" required className="w-full border border-gray-300 p-2.5 rounded-lg focus:ring-2 focus:ring-purple-500 outline-none" value={formData.category} onChange={handleInputChange} />
+                  <label className="block text-sm font-medium text-[#263238] mb-1">Category</label>
+                  <input type="text" name="category" required className="w-full border border-[#CBD5CE] p-2.5 rounded-lg focus:ring-2 focus:ring-purple-500 outline-none" value={formData.category} onChange={handleInputChange} />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
-                  <textarea name="description" rows="3" required className="w-full border border-gray-300 p-2.5 rounded-lg focus:ring-2 focus:ring-purple-500 outline-none resize-none" value={formData.description} onChange={handleInputChange}></textarea>
+                  <label className="block text-sm font-medium text-[#263238] mb-1">Description</label>
+                  <textarea name="description" rows="3" required className="w-full border border-[#CBD5CE] p-2.5 rounded-lg focus:ring-2 focus:ring-purple-500 outline-none resize-none" value={formData.description} onChange={handleInputChange}></textarea>
                 </div>
                 
                 <div className="grid grid-cols-2 gap-4">
                    <div>
-                     <label className="block text-sm font-medium text-gray-700 mb-1">Service Image</label>
-                     <input type="file" accept="image/*" className="w-full border border-gray-300 p-2.5 rounded-lg focus:ring-2 focus:ring-purple-500 outline-none" onChange={handleFileChange} />
+                     <label className="block text-sm font-medium text-[#263238] mb-1">Service Image</label>
+                     <input type="file" accept="image/*" className="w-full border border-[#CBD5CE] p-2.5 rounded-lg focus:ring-2 focus:ring-purple-500 outline-none" onChange={handleFileChange} />
                      {formData.imageUrl && !imageFile && (
-                        <div className="mt-2 text-sm text-gray-500">Current: <a href={formData.imageUrl.startsWith('/uploads') ? `${API_URL}${formData.imageUrl}` : formData.imageUrl} target="_blank" rel="noopener noreferrer" className="text-blue-500 underline">View Image</a></div>
+                        <div className="mt-2 text-sm text-gray-500">Current: <a href={formData.imageUrl.startsWith('/uploads') ? `${API_URL}${formData.imageUrl}` : formData.imageUrl} target="_blank" rel="noopener noreferrer" className="text-[#16865D] underline">View Image</a></div>
                      )}
                    </div>
                    <div>
-                     <label className="block text-sm font-medium text-gray-700 mb-1">Icon (SVG or class)</label>
-                     <input type="text" name="icon" className="w-full border border-gray-300 p-2.5 rounded-lg focus:ring-2 focus:ring-purple-500 outline-none" value={formData.icon} onChange={handleInputChange} />
+                     <label className="block text-sm font-medium text-[#263238] mb-1">Icon (SVG or class)</label>
+                     <input type="text" name="icon" className="w-full border border-[#CBD5CE] p-2.5 rounded-lg focus:ring-2 focus:ring-purple-500 outline-none" value={formData.icon} onChange={handleInputChange} />
                    </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Service Features (Highlights)</label>
-                  <input type="text" name="highlights" placeholder="Comma separated features" className="w-full border border-gray-300 p-2.5 rounded-lg focus:ring-2 focus:ring-purple-500 outline-none" value={formData.highlights} onChange={handleInputChange} />
+                  <label className="block text-sm font-medium text-[#263238] mb-1">Service Features (Highlights)</label>
+                  <input type="text" name="highlights" placeholder="Comma separated features" className="w-full border border-[#CBD5CE] p-2.5 rounded-lg focus:ring-2 focus:ring-purple-500 outline-none" value={formData.highlights} onChange={handleInputChange} />
                 </div>
 
                 <div className="flex items-center mt-4">
-                  <input type="checkbox" id="pricingQuotationRequired" name="pricingQuotationRequired" checked={formData.pricingQuotationRequired} onChange={handleInputChange} className="h-5 w-5 text-purple-600 focus:ring-purple-500 border-gray-300 rounded" />
-                  <label htmlFor="pricingQuotationRequired" className="ml-2 block text-sm text-gray-900 font-medium">Pricing / Quotation Required</label>
+                  <input type="checkbox" id="pricingQuotationRequired" name="pricingQuotationRequired" checked={formData.pricingQuotationRequired} onChange={handleInputChange} className="h-5 w-5 text-purple-600 focus:ring-purple-500 border-[#CBD5CE] rounded" />
+                  <label htmlFor="pricingQuotationRequired" className="ml-2 block text-sm text-[#102A43] font-medium">Pricing / Quotation Required</label>
                 </div>
 
                 <div className="flex items-center">
-                  <input type="checkbox" id="isActive" name="isActive" checked={formData.isActive} onChange={handleInputChange} className="h-5 w-5 text-purple-600 focus:ring-purple-500 border-gray-300 rounded" />
-                  <label htmlFor="isActive" className="ml-2 block text-sm font-bold text-gray-900">Active / Enabled</label>
+                  <input type="checkbox" id="isActive" name="isActive" checked={formData.isActive} onChange={handleInputChange} className="h-5 w-5 text-purple-600 focus:ring-purple-500 border-[#CBD5CE] rounded" />
+                  <label htmlFor="isActive" className="ml-2 block text-sm font-bold text-[#102A43]">Active / Enabled</label>
                 </div>
 
                 <div className="flex justify-end space-x-4 pt-6 border-t">
-                  <button type="button" onClick={() => setShowModal(false)} className="px-6 py-2.5 border border-gray-300 rounded-lg font-bold text-gray-600 hover:bg-gray-50 transition-colors">Cancel</button>
-                  <button type="submit" className="px-6 py-2.5 bg-purple-600 text-white rounded-lg font-bold hover:bg-purple-700 shadow-md transition-colors">Save Service</button>
+                  <button type="button" onClick={() => setShowModal(false)} className="px-6 py-2.5 border border-[#CBD5CE] rounded-lg font-bold text-[#52606D] hover:bg-[#F2F6F3] transition-colors">Cancel</button>
+                  <button type="submit" className="px-6 py-2.5 bg-[#102A43] text-white rounded-lg font-bold hover:bg-[#0B1F33] shadow-md transition-colors">Save Service</button>
                 </div>
               </form>
             </motion.div>

@@ -68,7 +68,7 @@ export default function Orders() {
         <h1 className="text-3xl font-bold">My Orders</h1>
         <button 
           onClick={() => { setShowScannerModal(true); setScannedOrder(null); setScanError(''); }}
-          className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded shadow hover:bg-blue-700 transition"
+          className="flex items-center gap-2 bg-[#16865D] text-white px-4 py-2 rounded shadow hover:bg-[#16865D] transition"
         >
           <ScanLine size={18} />
           Scan Order QR
@@ -80,8 +80,8 @@ export default function Orders() {
           {orders.map(o => (
             <div key={o.id} className="border p-6 rounded bg-white shadow flex flex-col md:flex-row justify-between items-center gap-4">
               <div className="flex-1">
-                <p className="font-bold text-lg text-blue-900">{o.orderNumber}</p>
-                <p className="text-sm text-gray-600 mb-2">Requested on: {new Date(o.createdAt).toLocaleDateString()}</p>
+                <p className="font-bold text-lg text-[#102A43]">{o.orderNumber}</p>
+                <p className="text-sm text-[#52606D] mb-2">Requested on: {new Date(o.createdAt).toLocaleDateString()}</p>
                 <div className="text-sm">
                   {o.orderItems.map(item => (
                      <p key={item.id}>• {item.product.name} (Qty: {item.quantity})</p>
@@ -89,19 +89,19 @@ export default function Orders() {
                 </div>
               </div>
               <div className="text-right flex flex-col items-end gap-2">
-                <span className={`px-3 py-1 font-bold rounded text-xs ${o.status === 'QUOTED' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}`}>
+                <span className={`px-3 py-1 font-bold rounded text-xs ${o.status === 'QUOTED' ? 'bg-[#E6F4EE] text-[#102A43]' : 'bg-[#FBF4E4] text-yellow-800'}`}>
                   {o.status}
                 </span>
                 
                 {o.quotedAmount && (
-                   <p className="font-bold text-xl text-green-700">Quote: ${o.quotedAmount}</p>
+                   <p className="font-bold text-xl text-[#16865D]">Quote: ${o.quotedAmount}</p>
                 )}
 
                 <div className="flex gap-2 mt-2">
                   {o.qrToken && (
                     <button 
                       onClick={() => setShowQRModal(o)}
-                      className="flex items-center gap-1 bg-gray-800 text-white px-3 py-2 rounded shadow hover:bg-gray-900 transition font-bold text-sm"
+                      className="flex items-center gap-1 bg-[#102A43] text-white px-3 py-2 rounded shadow hover:bg-[#102A43] transition font-bold text-sm"
                     >
                       <QrCode size={16} /> QR
                     </button>
@@ -110,13 +110,13 @@ export default function Orders() {
                     <>
                       <button 
                         onClick={() => handlePreviewInvoice(o.invoices[0].id)}
-                        className="bg-blue-100 text-blue-700 px-4 py-2 rounded shadow hover:bg-blue-200 transition font-bold text-sm"
+                        className="bg-[#E6F4EE] text-[#16865D] px-4 py-2 rounded shadow hover:bg-[#D2EBDF] transition font-bold text-sm"
                       >
                         Preview
                       </button>
                       <button 
                         onClick={() => handleDownloadInvoice(o.invoices[0].id)}
-                        className="bg-purple-600 text-white px-4 py-2 rounded shadow hover:bg-purple-700 transition font-bold text-sm"
+                        className="bg-[#102A43] text-white px-4 py-2 rounded shadow hover:bg-[#0B1F33] transition font-bold text-sm"
                       >
                         Download Invoice
                       </button>
@@ -125,7 +125,7 @@ export default function Orders() {
                   {o.status === 'QUOTED' && (
                     <button 
                       onClick={() => confirmOrder(o.id)}
-                      className="bg-green-600 text-white px-4 py-2 rounded shadow hover:bg-green-700 transition font-bold text-sm"
+                      className="bg-[#16865D] text-white px-4 py-2 rounded shadow hover:bg-[#116D4B] transition font-bold text-sm"
                     >
                       Confirm Quote
                     </button>
@@ -143,7 +143,7 @@ export default function Orders() {
           <div className="bg-white rounded-lg p-6 max-w-sm w-full relative flex flex-col items-center">
             <button 
               onClick={() => setShowQRModal(null)}
-              className="absolute top-2 right-2 text-gray-500 hover:text-gray-800"
+              className="absolute top-2 right-2 text-gray-500 hover:text-[#263238]"
             >
               <X size={24} />
             </button>
@@ -163,7 +163,7 @@ export default function Orders() {
           <div className="bg-white rounded-lg p-6 max-w-md w-full relative flex flex-col">
             <button 
               onClick={() => setShowScannerModal(false)}
-              className="absolute top-2 right-2 text-gray-500 hover:text-gray-800 z-10"
+              className="absolute top-2 right-2 text-gray-500 hover:text-[#263238] z-10"
             >
               <X size={24} />
             </button>
@@ -180,12 +180,12 @@ export default function Orders() {
             ) : (
               <div className="mt-4 border-t pt-4">
                 <div className="flex items-center gap-2 mb-2">
-                  <div className="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center">
-                    <span className="text-green-600 font-bold">✓</span>
+                  <div className="w-8 h-8 rounded-full bg-[#E6F4EE] flex items-center justify-center">
+                    <span className="text-[#16865D] font-bold">✓</span>
                   </div>
-                  <h3 className="text-lg font-bold text-green-700">Order Found</h3>
+                  <h3 className="text-lg font-bold text-[#16865D]">Order Found</h3>
                 </div>
-                <div className="bg-gray-50 p-4 rounded text-sm space-y-2 border">
+                <div className="bg-[#F2F6F3] p-4 rounded text-sm space-y-2 border">
                   <p><strong>Order Number:</strong> {scannedOrder.orderNumber}</p>
                   <p><strong>Status:</strong> {scannedOrder.status}</p>
                   <p><strong>Total Amount:</strong> ${scannedOrder.totalAmount}</p>
@@ -199,7 +199,7 @@ export default function Orders() {
                 </div>
                 <button 
                   onClick={() => { setScannedOrder(null); setScanError(''); }}
-                  className="mt-4 w-full bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition"
+                  className="mt-4 w-full bg-[#16865D] text-white px-4 py-2 rounded hover:bg-[#16865D] transition"
                 >
                   Scan Another Code
                 </button>

@@ -49,7 +49,7 @@ export default function ShipmentExportAnalytics({ data }) {
               <XAxis type="number" tickFormatter={formatCompactINR} tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} />
               <YAxis type="category" dataKey="country" width={95} tick={{ fontSize: 11, fill: '#334155' }} axisLine={false} tickLine={false} />
               <Tooltip formatter={(v) => formatINR(v)} />
-              <Bar dataKey="revenue" fill="#0891b2" radius={[0, 6, 6, 0]} barSize={18} />
+              <Bar dataKey="revenue" fill="#2E7D6F" radius={[0, 6, 6, 0]} barSize={18} />
             </BarChart>
           </ResponsiveContainer>
         </ChartCard>
@@ -61,7 +61,7 @@ export default function ShipmentExportAnalytics({ data }) {
               <XAxis dataKey="label" tick={{ fontSize: 9, fill: '#475569' }} axisLine={false} tickLine={false} />
               <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} />
               <Tooltip />
-              <Bar dataKey="count" fill="#7c3aed" radius={[6, 6, 0, 0]} />
+              <Bar dataKey="count" fill="#1D5B79" radius={[6, 6, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </ChartCard>
@@ -69,7 +69,7 @@ export default function ShipmentExportAnalytics({ data }) {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-5">
-          <h3 className="text-sm font-bold text-slate-900 mb-3">Geographic Destination Heatmap Summary</h3>
+          <h3 className="text-sm font-bold text-[#102A43] mb-3">Geographic Destination Heatmap Summary</h3>
           {(byDestination || []).length === 0 ? (
             <p className="text-xs text-slate-400 py-8 text-center">No shipment destinations recorded yet.</p>
           ) : (
@@ -83,8 +83,8 @@ export default function ShipmentExportAnalytics({ data }) {
                     className="rounded-xl p-3 border border-cyan-200/70"
                     style={{ backgroundColor: `rgba(8, 145, 178, ${intensity * 0.28})` }}
                   >
-                    <p className="text-xs font-bold text-slate-900 truncate">{d.country}</p>
-                    <p className="text-[11px] text-slate-700 mt-0.5">{d.shipments} shipment(s) • {d.delivered} delivered</p>
+                    <p className="text-xs font-bold text-[#102A43] truncate">{d.country}</p>
+                    <p className="text-[11px] text-[#263238] mt-0.5">{d.shipments} shipment(s) • {d.delivered} delivered</p>
                     <p className="text-xs font-extrabold text-cyan-900 mt-1">{formatINR(d.revenue)}</p>
                   </div>
                 );
@@ -94,9 +94,9 @@ export default function ShipmentExportAnalytics({ data }) {
         </div>
 
         <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-5 overflow-auto">
-          <h3 className="text-sm font-bold text-slate-900 mb-3">Delayed Shipments (Past ETA)</h3>
+          <h3 className="text-sm font-bold text-[#102A43] mb-3">Delayed Shipments (Past ETA)</h3>
           {(delayedShipments || []).length === 0 ? (
-            <p className="text-xs text-emerald-700 font-medium py-8 text-center">All active shipments are within ETA.</p>
+            <p className="text-xs text-[#16865D] font-medium py-8 text-center">All active shipments are within ETA.</p>
           ) : (
             <table className="w-full text-xs">
               <thead className="bg-rose-50 text-rose-800 uppercase text-[10px]">
@@ -124,9 +124,9 @@ export default function ShipmentExportAnalytics({ data }) {
 
       {byProduct?.length > 0 && (
         <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-5 overflow-auto">
-          <h3 className="text-sm font-bold text-slate-900 mb-3">Top Exported Products</h3>
+          <h3 className="text-sm font-bold text-[#102A43] mb-3">Top Exported Products</h3>
           <table className="w-full text-xs">
-            <thead className="bg-slate-50 text-slate-500 uppercase text-[10px]">
+            <thead className="bg-[#F2F6F3] text-slate-500 uppercase text-[10px]">
               <tr>
                 <th className="py-2 px-3 text-left">Product</th>
                 <th className="py-2 px-3 text-left">Category</th>
@@ -137,10 +137,10 @@ export default function ShipmentExportAnalytics({ data }) {
             <tbody className="divide-y divide-slate-100">
               {byProduct.map((p) => (
                 <tr key={p.product}>
-                  <td className="py-2 px-3 font-medium text-slate-800">{p.product}</td>
+                  <td className="py-2 px-3 font-medium text-[#263238]">{p.product}</td>
                   <td className="py-2 px-3 text-slate-500">{p.category}</td>
                   <td className="py-2 px-3 text-right">{p.quantity}</td>
-                  <td className="py-2 px-3 text-right font-semibold text-emerald-700">{formatINR(p.revenue)}</td>
+                  <td className="py-2 px-3 text-right font-semibold text-[#16865D]">{formatINR(p.revenue)}</td>
                 </tr>
               ))}
             </tbody>

@@ -46,29 +46,29 @@ export default function FarmerProducts() {
   };
 
   if (loading) return (
-    <div className="min-h-screen flex items-center justify-center bg-green-50">
-      <motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 1 }} className="text-green-600">
+    <div className="min-h-screen flex items-center justify-center bg-[#F2F6F3]">
+      <motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 1 }} className="text-[#16865D]">
         <Leaf size={48} />
       </motion.div>
     </div>
   );
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-emerald-50 pt-32 pb-12 relative overflow-x-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-[#F2F6F3] via-white to-[#F2F6F3] pt-32 pb-12 relative overflow-x-hidden">
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 0.1 }} className="absolute -top-24 -left-24">
-        <Leaf size={400} className="text-green-800 -rotate-12" />
+        <Leaf size={400} className="text-[#102A43] -rotate-12" />
       </motion.div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div initial={{ y: -20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
-            <h2 className="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-green-800 to-emerald-600">
+            <h2 className="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#102A43] to-[#116D4B]">
               My Products
             </h2>
-            <p className="mt-2 text-gray-600">Manage all your added agricultural products</p>
+            <p className="mt-2 text-[#52606D]">Manage all your added agricultural products</p>
           </div>
           <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-            <Link to="/farmer/products/add" className="bg-gradient-to-r from-green-600 to-emerald-500 text-white px-6 py-3 rounded-full shadow-lg hover:shadow-xl font-bold transition-all flex items-center gap-2">
+            <Link to="/farmer/products/add" className="bg-gradient-to-r from-[#16865D] to-[#116D4B] text-white px-6 py-3 rounded-full shadow-lg hover:shadow-xl font-bold transition-all flex items-center gap-2">
               <Plus size={20} /> Add New Product
             </Link>
           </motion.div>
@@ -77,7 +77,7 @@ export default function FarmerProducts() {
         {products.length === 0 ? (
           <div className="bg-white/80 backdrop-blur-xl shadow-xl rounded-3xl p-12 text-center border border-white">
             <Package size={64} className="mx-auto text-green-200 mb-4" />
-            <h3 className="text-2xl font-bold text-gray-700 mb-2">No Products Found</h3>
+            <h3 className="text-2xl font-bold text-[#263238] mb-2">No Products Found</h3>
             <p className="text-gray-500">You haven't listed any agricultural products yet.</p>
           </div>
         ) : (
@@ -90,7 +90,7 @@ export default function FarmerProducts() {
                 key={product.id} 
                 className="bg-white/80 backdrop-blur-xl shadow-xl rounded-3xl overflow-hidden border border-white flex flex-col relative group"
               >
-                <div className="h-48 bg-gray-100 relative overflow-hidden">
+                <div className="h-48 bg-[#F2F6F3] relative overflow-hidden">
                   {product.images && product.images.length > 0 ? (
                     <img 
                       src={`${import.meta.env.VITE_API_URL}/${product.images[0].url}`} 
@@ -98,31 +98,31 @@ export default function FarmerProducts() {
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center bg-green-50 text-green-200">
+                    <div className="w-full h-full flex items-center justify-center bg-[#F2F6F3] text-green-200">
                       <Leaf size={48} />
                     </div>
                   )}
-                  <div className="absolute top-4 right-4 bg-white/90 backdrop-blur text-green-800 px-3 py-1 rounded-full text-xs font-bold shadow-sm">
+                  <div className="absolute top-4 right-4 bg-white/90 backdrop-blur text-[#102A43] px-3 py-1 rounded-full text-xs font-bold shadow-sm">
                     {product.status}
                   </div>
                 </div>
                 
                 <div className="p-6 flex-1 flex flex-col">
-                  <h3 className="text-2xl font-bold text-gray-800 mb-1">{product.name}</h3>
-                  <p className="text-sm text-emerald-600 font-semibold mb-4">{product.category} • {product.isOrganic ? 'Organic' : 'Conventional'}</p>
+                  <h3 className="text-2xl font-bold text-[#263238] mb-1">{product.name}</h3>
+                  <p className="text-sm text-[#16865D] font-semibold mb-4">{product.category} • {product.isOrganic ? 'Organic' : 'Conventional'}</p>
                   
                   <div className="space-y-2 mb-6">
-                    <p className="text-gray-600 text-sm flex justify-between">
+                    <p className="text-[#52606D] text-sm flex justify-between">
                       <span>Available Qty:</span> 
-                      <span className="font-bold text-gray-800">{product.availableQty} {product.unit}</span>
+                      <span className="font-bold text-[#263238]">{product.availableQty} {product.unit}</span>
                     </p>
-                    <p className="text-gray-600 text-sm flex justify-between">
+                    <p className="text-[#52606D] text-sm flex justify-between">
                       <span>Expected Price:</span> 
-                      <span className="font-bold text-green-700">₹{product.expectedPrice} / {product.priceUnit}</span>
+                      <span className="font-bold text-[#16865D]">₹{product.expectedPrice} / {product.priceUnit}</span>
                     </p>
                   </div>
                   
-                  <div className="mt-auto pt-4 border-t border-gray-100 flex justify-end gap-3">
+                  <div className="mt-auto pt-4 border-t border-[#D9E2DC] flex justify-end gap-3">
                     <button 
                       onClick={() => handleDelete(product.id)}
                       className="p-2 text-red-500 hover:bg-red-50 rounded-full transition-colors"

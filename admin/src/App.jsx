@@ -52,15 +52,15 @@ function AdminLayout({ children }) {
   };
 
   const navLinkClass = (path) => 
-    `hover:text-blue-300 transition-colors ${location.pathname === path ? 'text-blue-300 font-bold border-b-2 border-blue-300 pb-1' : ''}`;
+    `hover:text-[#5CE0AB] transition-colors ${location.pathname === path ? 'text-[#5CE0AB] font-bold border-b-2 border-[#16865D]/50 pb-1' : ''}`;
 
   return (
-    <div className="min-h-screen bg-gray-100 font-sans">
-      <nav className="bg-blue-900 text-white p-4 shadow-md flex flex-wrap justify-between items-center gap-3 print:hidden">
+    <div className="min-h-screen bg-[#F2F6F3] font-sans">
+      <nav className="bg-[#102A43] text-white p-4 shadow-md flex flex-wrap justify-between items-center gap-3 border-b-2 border-[#D4A64A]/60 print:hidden">
         <div className="font-bold text-xl tracking-wider whitespace-nowrap">VSRT Admin Portal</div>
         <div className="flex flex-wrap gap-x-5 gap-y-2 items-center text-sm">
           <Link to="/" className={navLinkClass('/')}>Dashboard</Link>
-          <Link to="/business-intelligence" className={`hover:text-emerald-300 transition-colors ${location.pathname.startsWith('/business-intelligence') ? 'text-emerald-300 font-bold border-b-2 border-emerald-300 pb-1' : ''}`}>Business Intelligence</Link>
+          <Link to="/business-intelligence" className={`hover:text-[#5CE0AB] transition-colors ${location.pathname.startsWith('/business-intelligence') ? 'text-[#5CE0AB] font-bold border-b-2 border-[#D4A64A] pb-1' : ''}`}>Business Intelligence</Link>
           <Link to="/orders" className={navLinkClass('/orders')}>Orders</Link>
           <Link to="/invoices" className={navLinkClass('/invoices')}>Invoices</Link>
           <Link to="/products" className={navLinkClass('/products')}>Products</Link>
@@ -74,7 +74,7 @@ function AdminLayout({ children }) {
           )}
           <Link to="/settings" className={navLinkClass('/settings')}>Settings</Link>
           
-          <div className="flex items-center ml-2 border-l border-blue-800 pl-4">
+          <div className="flex items-center ml-2 border-l border-white/20 pl-4">
             <NotificationDropdown />
             <button onClick={handleLogout} className="text-red-300 hover:text-red-100 ml-4 font-bold bg-white/10 px-3 py-1 rounded-md transition-colors">Logout</button>
           </div>

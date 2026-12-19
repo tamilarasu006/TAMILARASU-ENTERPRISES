@@ -87,25 +87,25 @@ export default function VerifyAccount() {
 
   return (
     <PageTransition>
-      <div className="min-h-[calc(100vh-88px)] bg-gray-50 flex items-center justify-center p-4 relative overflow-hidden">
+      <div className="min-h-[calc(100vh-88px)] bg-[#F2F6F3] flex items-center justify-center p-4 relative overflow-hidden">
         {/* Decorative Background */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-blue-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 translate-x-1/2 -translate-y-1/2"></div>
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[#16865D]/40 rounded-full mix-blend-multiply filter blur-3xl opacity-20 translate-x-1/2 -translate-y-1/2"></div>
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-green-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 -translate-x-1/2 translate-y-1/2"></div>
 
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-white rounded-3xl shadow-2xl w-full max-w-md p-8 relative z-10 border border-gray-100"
+          className="bg-white rounded-3xl shadow-2xl w-full max-w-md p-8 relative z-10 border border-[#D9E2DC]"
         >
           <div className="text-center mb-8">
-            <h2 className="text-3xl font-extrabold text-blue-900 mb-2">Verify Your Account</h2>
+            <h2 className="text-3xl font-extrabold text-[#102A43] mb-2">Verify Your Account</h2>
             <p className="text-gray-500 text-sm">Secure your account in a few simple steps.</p>
           </div>
 
           {/* Progress Indicator */}
           <div className="flex justify-center items-center mb-10">
-            <div className={`flex flex-col items-center text-blue-600`}>
-              <div className={`w-10 h-10 rounded-full flex items-center justify-center mb-2 bg-blue-100`}>
+            <div className={`flex flex-col items-center text-[#16865D]`}>
+              <div className={`w-10 h-10 rounded-full flex items-center justify-center mb-2 bg-[#E6F4EE]`}>
                 <Mail className="w-5 h-5" />
               </div>
               <span className="text-xs font-semibold">Email Verification</span>
@@ -123,8 +123,8 @@ export default function VerifyAccount() {
             {step === 1 && (
               <motion.form key="step1" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} onSubmit={verifyEmailOtp}>
                 <div className="text-center mb-6">
-                  <p className="text-gray-600">Enter the 6-digit OTP sent to</p>
-                  <p className="font-bold text-gray-800">{emailParam}</p>
+                  <p className="text-[#52606D]">Enter the 6-digit OTP sent to</p>
+                  <p className="font-bold text-[#263238]">{emailParam}</p>
                 </div>
 
                 <div className="mb-6">
@@ -132,7 +132,7 @@ export default function VerifyAccount() {
                     type="text" 
                     maxLength="6"
                     placeholder="Enter Email OTP" 
-                    className="w-full text-center text-2xl tracking-[0.5em] bg-gray-50 border border-gray-200 text-gray-900 rounded-xl px-4 py-4 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all" 
+                    className="w-full text-center text-2xl tracking-[0.5em] bg-[#F2F6F3] border border-[#D9E2DC] text-[#102A43] rounded-xl px-4 py-4 focus:ring-2 focus:ring-[#16865D] focus:border-transparent outline-none transition-all" 
                     value={otp} 
                     onChange={e => setOtp(e.target.value.replace(/\D/g, ''))} 
                     required 
@@ -142,7 +142,7 @@ export default function VerifyAccount() {
                 <button 
                   type="submit" 
                   disabled={loading || otp.length !== 6}
-                  className="w-full bg-blue-900 text-white font-bold py-4 rounded-xl shadow-lg hover:bg-blue-800 transition-all flex items-center justify-center disabled:opacity-70"
+                  className="w-full bg-[#102A43] text-white font-bold py-4 rounded-xl shadow-lg hover:bg-[#0B1F33] transition-all flex items-center justify-center disabled:opacity-70"
                 >
                   {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Verify Email'}
                 </button>
@@ -151,7 +151,7 @@ export default function VerifyAccount() {
                   {countdown > 0 ? (
                     <span className="text-gray-500">Resend available in {formatTime(countdown)}</span>
                   ) : (
-                    <button type="button" onClick={sendEmailOtp} className="text-blue-600 font-semibold hover:underline">Resend OTP</button>
+                    <button type="button" onClick={sendEmailOtp} className="text-[#16865D] font-semibold hover:underline">Resend OTP</button>
                   )}
                 </div>
               </motion.form>

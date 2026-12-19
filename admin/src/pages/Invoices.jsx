@@ -7,10 +7,10 @@ import { Search, Eye, Download, Mail, FileText, CheckCircle } from 'lucide-react
 const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
 
 const STATUS_COLORS = {
-  DRAFT:      'bg-gray-100 text-gray-700',
-  ISSUED:     'bg-blue-100 text-blue-700',
-  FINALIZED:  'bg-green-100 text-green-800',
-  PAID:       'bg-emerald-100 text-emerald-800',
+  DRAFT:      'bg-[#F2F6F3] text-[#263238]',
+  ISSUED:     'bg-[#E6F4EE] text-[#16865D]',
+  FINALIZED:  'bg-[#E6F4EE] text-[#102A43]',
+  PAID:       'bg-[#E6F4EE] text-[#102A43]',
   CANCELLED:  'bg-red-100 text-red-700',
 };
 
@@ -76,10 +76,10 @@ export default function Invoices() {
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
       <div className="flex justify-between items-center mb-6 flex-wrap gap-3">
-        <h2 className="text-3xl font-bold text-gray-800">Invoices</h2>
+        <h2 className="text-3xl font-bold text-[#263238]">Invoices</h2>
         <button
           onClick={() => navigate('/settings/invoice')}
-          className="text-sm text-blue-600 hover:underline font-medium"
+          className="text-sm text-[#16865D] hover:underline font-medium"
         >
           ⚙ Invoice Settings
         </button>
@@ -94,13 +94,13 @@ export default function Invoices() {
             placeholder="Search invoice no, order no, customer…"
             value={search}
             onChange={e => setSearch(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 rounded-lg border border-gray-200 text-sm focus:ring-2 focus:ring-blue-400 outline-none"
+            className="w-full pl-9 pr-4 py-2 rounded-lg border border-[#D9E2DC] text-sm focus:ring-2 focus:ring-blue-400 outline-none"
           />
         </div>
         <select
           value={filterStatus}
           onChange={e => setFilterStatus(e.target.value)}
-          className="rounded-lg border border-gray-200 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-400 outline-none"
+          className="rounded-lg border border-[#D9E2DC] px-3 py-2 text-sm focus:ring-2 focus:ring-blue-400 outline-none"
         >
           <option value="">All Statuses</option>
           <option value="DRAFT">Draft</option>
@@ -112,14 +112,14 @@ export default function Invoices() {
       </div>
 
       {actionMsg && (
-        <div className={`mb-4 px-4 py-2 rounded text-sm font-medium ${actionMsg.startsWith('✅') ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-700'}`}>
+        <div className={`mb-4 px-4 py-2 rounded text-sm font-medium ${actionMsg.startsWith('✅') ? 'bg-[#E6F4EE] text-[#102A43]' : 'bg-red-100 text-red-700'}`}>
           {actionMsg}
         </div>
       )}
 
-      <div className="bg-white rounded-xl shadow-lg border border-gray-100 overflow-x-auto">
+      <div className="bg-white rounded-xl shadow-lg border border-[#D9E2DC] overflow-x-auto">
         <table className="min-w-full text-sm">
-          <thead className="bg-gray-50 border-b border-gray-200">
+          <thead className="bg-[#F2F6F3] border-b border-[#D9E2DC]">
             <tr>
               <th className="px-4 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Invoice No</th>
               <th className="px-4 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Order Ref</th>
@@ -142,25 +142,25 @@ export default function Invoices() {
             ) : invoices.map((inv) => (
               <tr
                 key={inv.id}
-                className="hover:bg-blue-50 transition-colors cursor-pointer"
+                className="hover:bg-[#E6F4EE] transition-colors cursor-pointer"
                 onClick={() => navigate(`/invoices/${inv.id}`)}
               >
-                <td className="px-4 py-3 font-bold text-blue-800">{inv.invoiceNumber}</td>
+                <td className="px-4 py-3 font-bold text-[#102A43]">{inv.invoiceNumber}</td>
                 <td className="px-4 py-3 text-gray-500">{inv.order?.orderNumber || '—'}</td>
                 <td className="px-4 py-3">
-                  <p className="font-semibold text-gray-800">{inv.user?.name}</p>
+                  <p className="font-semibold text-[#263238]">{inv.user?.name}</p>
                   <p className="text-xs text-gray-400">{inv.user?.email}</p>
                 </td>
-                <td className="px-4 py-3 font-bold text-gray-800">
+                <td className="px-4 py-3 font-bold text-[#263238]">
                   {inv.currency || 'INR'} {(inv.grandTotal || 0).toFixed(2)}
                 </td>
                 <td className="px-4 py-3">
-                  <span className={`px-2 py-0.5 text-xs font-bold rounded-full ${inv.paymentStatus === 'PAID' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}`}>
+                  <span className={`px-2 py-0.5 text-xs font-bold rounded-full ${inv.paymentStatus === 'PAID' ? 'bg-[#E6F4EE] text-[#102A43]' : 'bg-[#FBF4E4] text-yellow-800'}`}>
                     {inv.paymentStatus || 'UNPAID'}
                   </span>
                 </td>
                 <td className="px-4 py-3">
-                  <span className={`px-2 py-0.5 text-xs font-bold rounded-full ${STATUS_COLORS[inv.status] || 'bg-gray-100 text-gray-600'}`}>
+                  <span className={`px-2 py-0.5 text-xs font-bold rounded-full ${STATUS_COLORS[inv.status] || 'bg-[#F2F6F3] text-[#52606D]'}`}>
                     {inv.status}
                   </span>
                 </td>
@@ -170,7 +170,7 @@ export default function Invoices() {
                     <button
                       title="View Invoice"
                       onClick={() => navigate(`/invoices/${inv.id}`)}
-                      className="p-1.5 bg-blue-100 text-blue-700 hover:bg-blue-200 rounded transition-colors"
+                      className="p-1.5 bg-[#E6F4EE] text-[#16865D] hover:bg-[#D2EBDF] rounded transition-colors"
                     >
                       <Eye size={14} />
                     </button>
@@ -180,7 +180,7 @@ export default function Invoices() {
                         const token = localStorage.getItem('adminToken');
                         window.open(`${API_URL}/api/invoices/${inv.id}/pdf?token=${token}`, '_blank');
                       }}
-                      className="p-1.5 bg-gray-100 text-gray-600 hover:bg-gray-200 rounded transition-colors"
+                      className="p-1.5 bg-[#F2F6F3] text-[#52606D] hover:bg-gray-200 rounded transition-colors"
                     >
                       <Download size={14} />
                     </button>
@@ -188,7 +188,7 @@ export default function Invoices() {
                       <button
                         title="Finalize Invoice"
                         onClick={(e) => handleFinalize(inv.id, e)}
-                        className="p-1.5 bg-green-100 text-green-700 hover:bg-green-200 rounded transition-colors"
+                        className="p-1.5 bg-[#E6F4EE] text-[#16865D] hover:bg-green-200 rounded transition-colors"
                       >
                         <CheckCircle size={14} />
                       </button>

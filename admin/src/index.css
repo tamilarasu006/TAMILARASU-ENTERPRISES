@@ -1,5 +1,74 @@
 @import "tailwindcss";
 
+:root {
+  --color-primary: #102A43;
+  --color-primary-hover: #0B1F33;
+  --color-primary-light: #1D3D5C;
+  --color-secondary: #16865D;
+  --color-secondary-hover: #116D4B;
+  --color-secondary-soft: #E6F4EE;
+  --color-white: #FFFFFF;
+  --color-background: #F2F6F3;
+  --color-accent: #D4A64A;
+  --color-accent-hover: #BC8E34;
+  --color-accent-soft: #FBF4E4;
+  --color-text: #263238;
+  --color-text-muted: #52606D;
+  --color-border: #D9E2DC;
+  --font-heading: 'Manrope', 'Poppins', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --shadow-card: 0 2px 12px -2px rgba(16, 42, 67, 0.08);
+  --shadow-card-hover: 0 10px 24px -4px rgba(16, 42, 67, 0.14);
+}
+
+@theme {
+  --color-navy: #102A43;
+  --color-navy-dark: #0B1F33;
+  --color-navy-light: #1D3D5C;
+  --color-emerald-brand: #16865D;
+  --color-emerald-brand-dark: #116D4B;
+  --color-emerald-soft: #E6F4EE;
+  --color-surface: #F2F6F3;
+  --color-gold: #D4A64A;
+  --color-gold-dark: #BC8E34;
+  --color-gold-soft: #FBF4E4;
+  --color-charcoal: #263238;
+  --color-muted: #52606D;
+  --color-border-soft: #D9E2DC;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-heading: 'Manrope', 'Poppins', sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-body);
+    color: var(--color-text);
+    background-color: var(--color-background);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.015em;
+  }
+
+  button,
+  [role="button"] {
+    font-family: var(--font-heading);
+    font-weight: 600;
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 2px;
+  }
+}
+
 @media print {
   nav,
   aside,
