@@ -1,1 +1,15 @@
 @import "tailwindcss";
+
+@media print {
+  nav,
+  aside,
+  .print\:hidden {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}

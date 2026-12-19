@@ -14,7 +14,8 @@ export default function Login() {
     e.preventDefault();
     try {
       const res = await axios.post(`${API_URL}/api/auth/login`, { email, password });
-      if (res.data.data.user.role !== 'ADMIN' && res.data.data.user.role !== 'SUPER_ADMIN') {
+      const role = res.data.data.user.role || '';
+      if (role !== 'ADMIN' && role !== 'SUPER_ADMIN' && !role.endsWith('_ADMIN')) {
          alert('Access denied. Admin only.');
          return;
       }

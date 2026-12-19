@@ -231,11 +231,62 @@ const deleteProduct = async (req, res) => {
   }
 };
 
+const getMyEnquiries = async (req, res) => {
+  try {
+    const enquiries = await prisma.productEnquiry.findMany({
+      where: { farmerId: req.user.id },
+      include: {
+        farmerProduct: true,
+        messages: { orderBy: { createdAt: 'asc' } },
+        negotiations: { orderBy: { createdAt: 'asc' } }
+      },
+      orderBy: { updatedAt: 'desc' }
+    });
+    res.json({ success: true, data: enquiries });
+  } catch (error) {
+    console.error(error);
+    return errorResponse(res, 500, 'Failed to fetch enquiries', error);
+  }
+};
+
+const replyToEnquiry = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { message } = req.body;
+
+    const enquiry = await prisma.productEnquiry.findUnique({ where: { id, farmerId: req.user.id } });
+    if (!enquiry) return res.status(404).json({ success: false, message: 'Enquiry not found' });
+
+    const newMessage = await prisma.enquiryMessage.create({
+      data: {
+        enquiryId: id,
+        senderId: req.user.id,
+        message
+      }
+    });
+
+    // Optionally update status
+    if (enquiry.status === 'SENT' || enquiry.status === 'VIEWED') {
+      await prisma.productEnquiry.update({
+        where: { id },
+        data: { status: 'RESPONDED' }
+      });
+    }
+
+    res.json({ success: true, data: newMessage });
+  } catch (error) {
+    console.error(error);
+    return errorResponse(res, 500, 'Failed to send reply', error);
+  }
+};
+
 module.exports = {
   registerFarmer,
   loginFarmer,
   getDashboardStats,
   addProduct,
   getMyProducts,
-  deleteProduct
+  deleteProduct,
+  getMyEnquiries,
+  replyToEnquiry
 };

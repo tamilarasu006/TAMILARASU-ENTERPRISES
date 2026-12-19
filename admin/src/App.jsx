@@ -12,6 +12,7 @@ import Inquiries from './pages/Inquiries';
 import InvoiceSettings from './pages/InvoiceSettings';
 import InvoicePreview from './pages/InvoicePreview';
 import FarmerProducts from './pages/FarmerProducts';
+import BusinessIntelligence from './pages/bi/BusinessIntelligence';
 import { useEffect, useState } from 'react';
 import { io } from 'socket.io-client';
 import axios from 'axios';
@@ -55,10 +56,11 @@ function AdminLayout({ children }) {
 
   return (
     <div className="min-h-screen bg-gray-100 font-sans">
-      <nav className="bg-blue-900 text-white p-4 shadow-md flex justify-between items-center">
-        <div className="font-bold text-xl tracking-wider">VSRT Admin Portal</div>
-        <div className="space-x-6 flex items-center">
+      <nav className="bg-blue-900 text-white p-4 shadow-md flex flex-wrap justify-between items-center gap-3 print:hidden">
+        <div className="font-bold text-xl tracking-wider whitespace-nowrap">VSRT Admin Portal</div>
+        <div className="flex flex-wrap gap-x-5 gap-y-2 items-center text-sm">
           <Link to="/" className={navLinkClass('/')}>Dashboard</Link>
+          <Link to="/business-intelligence" className={`hover:text-emerald-300 transition-colors ${location.pathname.startsWith('/business-intelligence') ? 'text-emerald-300 font-bold border-b-2 border-emerald-300 pb-1' : ''}`}>Business Intelligence</Link>
           <Link to="/orders" className={navLinkClass('/orders')}>Orders</Link>
           <Link to="/invoices" className={navLinkClass('/invoices')}>Invoices</Link>
           <Link to="/products" className={navLinkClass('/products')}>Products</Link>
@@ -100,6 +102,8 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/accept-invite" element={<AcceptInvite />} />
         <Route path="/" element={<AdminLayout><Dashboard /></AdminLayout>} />
+        <Route path="/business-intelligence" element={<AdminLayout><BusinessIntelligence /></AdminLayout>} />
+        <Route path="/business-intelligence/:section" element={<AdminLayout><BusinessIntelligence /></AdminLayout>} />
         <Route path="/orders" element={<AdminLayout><Orders /></AdminLayout>} />
         <Route path="/orders/:id" element={<AdminLayout><Orders /></AdminLayout>} />
         <Route path="/quotations/:id" element={<AdminLayout><Orders /></AdminLayout>} />

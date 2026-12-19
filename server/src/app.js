@@ -141,6 +141,7 @@ const adminDashboardRoutes = require('./routes/adminDashboard.routes');
 const notificationRoutes = require('./routes/notification.routes');
 const farmerRoutes = require('./routes/farmer.routes');
 const adminFarmerRoutes = require('./routes/adminFarmer.routes');
+const biRoutes = require('./routes/bi.routes');
 
 app.use('/api/', limiter); // Apply limiter only to API routes
 
@@ -161,6 +162,7 @@ app.use('/api/dashboard', adminDashboardRoutes);
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/farmers', farmerRoutes);
 app.use('/api/admin/farmers', adminFarmerRoutes);
+app.use('/api/bi', biRoutes);
 
 app.get('/health', (req, res) => res.json({ status: 'ok' }));
 
